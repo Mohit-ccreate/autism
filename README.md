@@ -245,7 +245,7 @@ Released under the **MIT License** (see [`LICENSE`](LICENSE)).
 ```bibtex
 @article{patil2026autism,
   title   = {Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening},
-  author  = {Patil, Ratna and Agrawal, Mohit and Agrawal, Tanay and Bagde, Ayush and Bhandare, Shreyash and Bagade, Vibhav},
+  author  = {Patil, Ratna and Agrawal, Mohit and Agrawal, Tanay and Sinkar, Yogita and Bhandare, Shreyash and Bagade, Vibhav},
   journal = {IAES International Journal of Artificial Intelligence (under review)},
   year    = {2026}
 }
