@@ -1,0 +1,528 @@
+{
+  "module": "1_tautology_audit",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rule_recovery": {
+    "adult": {
+      "cohort": "adult",
+      "threshold": 7,
+      "n_total": 667,
+      "n_concordant": 667,
+      "n_discordant": 0,
+      "accuracy": 1.0,
+      "discordant_sums": []
+    },
+    "adolescent": {
+      "cohort": "adolescent",
+      "threshold": 7,
+      "n_total": 97,
+      "n_concordant": 97,
+      "n_discordant": 0,
+      "accuracy": 1.0,
+      "discordant_sums": []
+    },
+    "child": {
+      "cohort": "child",
+      "threshold": 7,
+      "n_total": 262,
+      "n_concordant": 262,
+      "n_discordant": 0,
+      "accuracy": 1.0,
+      "discordant_sums": []
+    },
+    "toddler": {
+      "cohort": "toddler",
+      "threshold": 4,
+      "n_total": 850,
+      "n_concordant": 850,
+      "n_discordant": 0,
+      "accuracy": 1.0,
+      "discordant_sums": []
+    }
+  },
+  "feature_ablation": {
+    "adult": {
+      "varA_items_only": {
+        "auroc": 0.9999414634146342,
+        "auroc_ci": [
+          0.9998677450875283,
+          0.9999918247365901
+        ],
+        "bacc": 0.9912437598008011,
+        "sensitivity": 0.983157980052975,
+        "specificity": 0.9993295395486271,
+        "n_features": 10,
+        "accuracy": 0.9955022488755623,
+        "accuracy_ci_95": [
+          0.993103448275862,
+          0.9976011994002999
+        ]
+      },
+      "varB_items_plus_demos": {
+        "auroc": 0.9997832396371841,
+        "auroc_ci": [
+          0.9993577200051952,
+          1.0
+        ],
+        "bacc": 0.9793902942789542,
+        "sensitivity": 0.9601430355475443,
+        "specificity": 0.9986375530103642,
+        "n_features": 14
+      },
+      "varC_demos_only": {
+        "auroc": 0.5800896631823461,
+        "auroc_ci": [
+          0.5580513401534395,
+          0.6016555383438306
+        ],
+        "bacc": 0.5082879811481107,
+        "sensitivity": 0.03226009114365517,
+        "specificity": 0.9843158711525662,
+        "n_features": 4
+      },
+      "varD_with_leakage_score": {
+        "auroc": 1.0,
+        "auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "bacc": 0.9972208966697241,
+        "sensitivity": 0.9944417933394482,
+        "specificity": 1.0,
+        "n_features": 11
+      }
+    },
+    "adolescent": {
+      "varA_items_only": {
+        "auroc": 0.9946341463414634,
+        "auroc_ci": [
+          0.9907558514166213,
+          0.9977491429726971
+        ],
+        "bacc": 0.9039710244743627,
+        "sensitivity": 0.9938132133002234,
+        "specificity": 0.814128835648502,
+        "n_features": 10,
+        "accuracy": 0.9195876288659793,
+        "accuracy_ci_95": [
+          0.8948453608247423,
+          0.9422680412371134
+        ]
+      },
+      "varB_items_plus_demos": {
+        "auroc": 0.9893072739608733,
+        "auroc_ci": [
+          0.972542879967604,
+          0.9994192799070848
+        ],
+        "bacc": 0.8746917420025094,
+        "sensitivity": 0.975868124982513,
+        "specificity": 0.7735153590225058,
+        "n_features": 14
+      },
+      "varC_demos_only": {
+        "auroc": 0.5179703832752613,
+        "auroc_ci": [
+          0.4658198405398432,
+          0.568121389844646
+        ],
+        "bacc": 0.48776853812219145,
+        "sensitivity": 0.8204591149466477,
+        "specificity": 0.15507796129773518,
+        "n_features": 4
+      },
+      "varD_with_leakage_score": {
+        "auroc": 0.9976635579627042,
+        "auroc_ci": [
+          0.9917481087279336,
+          1.0
+        ],
+        "bacc": 0.923221070957255,
+        "sensitivity": 1.0,
+        "specificity": 0.84644214191451,
+        "n_features": 11
+      }
+    },
+    "child": {
+      "varA_items_only": {
+        "auroc": 0.9999553387788682,
+        "auroc_ci": [
+          0.9998763372059918,
+          0.9999976500667381
+        ],
+        "bacc": 0.9964581338475781,
+        "sensitivity": 1.0,
+        "specificity": 0.9929162676951563,
+        "n_features": 10,
+        "accuracy": 0.9954198473282443,
+        "accuracy_ci_95": [
+          0.9916030534351145,
+          0.9984732824427481
+        ]
+      },
+      "varB_items_plus_demos": {
+        "auroc": 0.9996991402300311,
+        "auroc_ci": [
+          0.9988713329662225,
+          1.0
+        ],
+        "bacc": 0.9910171786558122,
+        "sensitivity": 0.991478241730078,
+        "specificity": 0.9905561155815462,
+        "n_features": 14
+      },
+      "varC_demos_only": {
+        "auroc": 0.4473162131985661,
+        "auroc_ci": [
+          0.41609878329646033,
+          0.4781677772353632
+        ],
+        "bacc": 0.502803111264731,
+        "sensitivity": 0.15916878083734956,
+        "specificity": 0.8464374416921124,
+        "n_features": 4
+      },
+      "varD_with_leakage_score": {
+        "auroc": 1.0,
+        "auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "bacc": 0.9988456346662429,
+        "sensitivity": 1.0,
+        "specificity": 0.9976912693324858,
+        "n_features": 11
+      }
+    },
+    "toddler": {
+      "varA_items_only": {
+        "auroc": 1.0,
+        "auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "bacc": 0.9992488622648561,
+        "sensitivity": 1.0,
+        "specificity": 0.9984977245297122,
+        "n_features": 10,
+        "accuracy": 1.0,
+        "accuracy_ci_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "varB_items_plus_demos": {
+        "auroc": 0.9999906752796629,
+        "auroc_ci": [
+          0.999956132708057,
+          1.0
+        ],
+        "bacc": 0.9961622639506452,
+        "sensitivity": 0.999476647031491,
+        "specificity": 0.9928478808697995,
+        "n_features": 14
+      },
+      "varC_demos_only": {
+        "auroc": 0.5526957091842428,
+        "auroc_ci": [
+          0.5339223218998205,
+          0.5711559720012018
+        ],
+        "bacc": 0.5,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "n_features": 4
+      },
+      "varD_with_leakage_score": {
+        "auroc": 1.0,
+        "auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "bacc": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "n_features": 11
+      }
+    }
+  },
+  "single_feature_baselines": {
+    "adult": {
+      "A1": {
+        "auroc": 0.6393
+      },
+      "A2": {
+        "auroc": 0.6418
+      },
+      "A3": {
+        "auroc": 0.7201
+      },
+      "A4": {
+        "auroc": 0.7323
+      },
+      "A5": {
+        "auroc": 0.7785
+      },
+      "A6": {
+        "auroc": 0.7783
+      },
+      "A7": {
+        "auroc": 0.6584
+      },
+      "A8": {
+        "auroc": 0.5927
+      },
+      "A9": {
+        "auroc": 0.8035
+      },
+      "A10": {
+        "auroc": 0.6754
+      }
+    },
+    "adolescent": {
+      "A1": {
+        "auroc": 0.5342
+      },
+      "A2": {
+        "auroc": 0.5427
+      },
+      "A3": {
+        "auroc": 0.6709
+      },
+      "A4": {
+        "auroc": 0.6956
+      },
+      "A5": {
+        "auroc": 0.6696
+      },
+      "A6": {
+        "auroc": 0.6341
+      },
+      "A7": {
+        "auroc": 0.6041
+      },
+      "A8": {
+        "auroc": 0.6357
+      },
+      "A9": {
+        "auroc": 0.615
+      },
+      "A10": {
+        "auroc": 0.6707
+      }
+    },
+    "child": {
+      "A1": {
+        "auroc": 0.658
+      },
+      "A2": {
+        "auroc": 0.5737
+      },
+      "A3": {
+        "auroc": 0.6345
+      },
+      "A4": {
+        "auroc": 0.7422
+      },
+      "A5": {
+        "auroc": 0.6156
+      },
+      "A6": {
+        "auroc": 0.6653
+      },
+      "A7": {
+        "auroc": 0.6025
+      },
+      "A8": {
+        "auroc": 0.6825
+      },
+      "A9": {
+        "auroc": 0.6836
+      },
+      "A10": {
+        "auroc": 0.6526
+      }
+    },
+    "toddler": {
+      "A1": {
+        "auroc": 0.7318
+      },
+      "A2": {
+        "auroc": 0.7123
+      },
+      "A3": {
+        "auroc": 0.6804
+      },
+      "A4": {
+        "auroc": 0.7332
+      },
+      "A5": {
+        "auroc": 0.7583
+      },
+      "A6": {
+        "auroc": 0.7613
+      },
+      "A7": {
+        "auroc": 0.7324
+      },
+      "A8": {
+        "auroc": 0.6968
+      },
+      "A9": {
+        "auroc": 0.7774
+      },
+      "A10": {
+        "auroc": 0.558
+      }
+    }
+  },
+  "tautology_indices": {
+    "adult": {
+      "tautology_index": 0.8398019187379893,
+      "tautology_index_raw": 0.8398019187379893,
+      "tautology_index_clipped": 0.8398019187379893,
+      "ti_ci_95": [
+        0.7966677476773244,
+        0.8838867519965649
+      ],
+      "ti_ci_95_clipped": [
+        0.7966677476773244,
+        0.8838867519965649
+      ],
+      "perf_leaky": 0.9999414634146342,
+      "perf_clean": 0.5800896631823461,
+      "chance": 0.5,
+      "alternative_a_absolute_drop": 0.4198518002322881,
+      "alternative_b_relative_acc_drop": 1.017441860465116,
+      "instability_flag": false,
+      "instability_diagnostics": "Stable: Clean AUROC is between 0.50 and items AUROC."
+    },
+    "adolescent": {
+      "tautology_index": 0.9636693434770357,
+      "tautology_index_raw": 0.9636693434770357,
+      "tautology_index_clipped": 0.9636693434770357,
+      "ti_ci_95": [
+        0.8620612861109348,
+        1.068788174270919
+      ],
+      "ti_ci_95_clipped": [
+        0.8620612861109348,
+        1.0
+      ],
+      "perf_leaky": 0.9946341463414634,
+      "perf_clean": 0.5179703832752613,
+      "chance": 0.5,
+      "alternative_a_absolute_drop": 0.47666376306620206,
+      "alternative_b_relative_acc_drop": 1.114457831325301,
+      "instability_flag": false,
+      "instability_diagnostics": "Stable: Clean AUROC is between 0.50 and items AUROC."
+    },
+    "child": {
+      "tautology_index": 1.1053769861326275,
+      "tautology_index_raw": 1.1053769861326275,
+      "tautology_index_clipped": 1.0,
+      "ti_ci_95": [
+        1.0436691570358996,
+        1.1678187642575693
+      ],
+      "ti_ci_95_clipped": [
+        1.0,
+        1.0
+      ],
+      "perf_leaky": 0.9999553387788682,
+      "perf_clean": 0.4473162131985661,
+      "chance": 0.5,
+      "alternative_a_absolute_drop": 0.552639125580302,
+      "alternative_b_relative_acc_drop": 1.042444821731749,
+      "instability_flag": true,
+      "instability_diagnostics": "Clean AUROC (0.4473) is below chance (0.50), making numerator (0.5526) exceed denominator (0.5000), yielding raw TI > 1.0 (1.1054)."
+    },
+    "toddler": {
+      "tautology_index": 0.8946085816315144,
+      "tautology_index_raw": 0.8946085816315144,
+      "tautology_index_clipped": 0.8946085816315144,
+      "ti_ci_95": [
+        0.8576880559975962,
+        0.932155356200359
+      ],
+      "ti_ci_95_clipped": [
+        0.8576880559975962,
+        0.932155356200359
+      ],
+      "perf_leaky": 1.0,
+      "perf_clean": 0.5526957091842428,
+      "chance": 0.5,
+      "alternative_a_absolute_drop": 0.4473042908157572,
+      "alternative_b_relative_acc_drop": 1.000862068965517,
+      "instability_flag": false,
+      "instability_diagnostics": "Stable: Clean AUROC is between 0.50 and items AUROC."
+    }
+  },
+  "near_duplicate_analysis": {
+    "adult": {
+      "cohort": "adult",
+      "n_total": 667,
+      "exact_duplicates_pairs": 1184,
+      "near_duplicate_pairs": 24421,
+      "cross_label_item_patterns_with_conflicting_targets": 0,
+      "note": "Evaluated post-deduplication on processed cohort records."
+    },
+    "adolescent": {
+      "cohort": "adolescent",
+      "n_total": 97,
+      "exact_duplicates_pairs": 36,
+      "near_duplicate_pairs": 711,
+      "cross_label_item_patterns_with_conflicting_targets": 0,
+      "note": "Evaluated post-deduplication on processed cohort records."
+    },
+    "child": {
+      "cohort": "child",
+      "n_total": 262,
+      "exact_duplicates_pairs": 161,
+      "near_duplicate_pairs": 3767,
+      "cross_label_item_patterns_with_conflicting_targets": 0,
+      "note": "Evaluated post-deduplication on processed cohort records."
+    },
+    "toddler": {
+      "cohort": "toddler",
+      "n_total": 850,
+      "exact_duplicates_pairs": 2144,
+      "near_duplicate_pairs": 36776,
+      "cross_label_item_patterns_with_conflicting_targets": 0,
+      "note": "Evaluated post-deduplication on processed cohort records."
+    }
+  },
+  "label_shuffle_controls": {
+    "adult": {
+      "feature_set": "varA_items_only",
+      "mean_permuted_auroc": 0.49477671312427407,
+      "std_permuted_auroc": 0.031994280542295056,
+      "n_permutations": 20,
+      "sanity_pass": true
+    },
+    "adolescent": {
+      "feature_set": "varA_items_only",
+      "mean_permuted_auroc": 0.5000217770034843,
+      "std_permuted_auroc": 0.07586486993889907,
+      "n_permutations": 20,
+      "sanity_pass": true
+    },
+    "child": {
+      "feature_set": "varA_items_only",
+      "mean_permuted_auroc": 0.4923826173826173,
+      "std_permuted_auroc": 0.048898848761391896,
+      "n_permutations": 20,
+      "sanity_pass": true
+    },
+    "toddler": {
+      "feature_set": "varA_items_only",
+      "mean_permuted_auroc": 0.490917064222743,
+      "std_permuted_auroc": 0.033941089970143605,
+      "n_permutations": 20,
+      "sanity_pass": true
+    }
+  }
+}
