@@ -1,0 +1,66 @@
+{
+  "title": "Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening",
+  "upload_type": "software",
+  "publication_type": "article",
+  "description": "Machine learning for autism screening is often reported with near-perfect accuracy, yet evaluation flaws may inflate performance. This study audited four public questionnaire cohorts (1,876 unique records after duplicate removal) and 854 participants from the first Autism Brain Imaging Data Exchange resting-state functional magnetic resonance imaging release, spanning 20 site labels from 17 centers. Questionnaire labels equaled thresholded item sums in every record, so accuracy of 91.13% to 99.78% was circular; demographics alone gave an area under the receiver operating characteristic curve of 0.447 to 0.580. Under leave-one-site-out validation, eight model families reached areas of 0.609 to 0.700, and random forest differed significantly from logistic regression after multiplicity correction. Batch-effect harmonization produced no statistically significant gain, whereas connectomes identified the scanner site with 64.87% to 75.76% accuracy against a 19.91% base rate. Platt scaling reduced expected calibration error from 0.2142 to 0.0550. Standard conformal prediction under-covered held-out sites (87.00% against a 90% target) and gave minority classes only 62.86% and 72.41% coverage in two questionnaire cohorts; class-conditional Mondrian calibration raised those questionnaire minority coverages above 90.8%, while neuroimaging Mondrian reached 88.44% to 88.82%. Decision curve analysis showed negligible net benefit at 2% community prevalence.",
+  "keywords": [
+    "Neurodevelopmental disorder",
+    "Machine learning reproducibility",
+    "Circular labeling",
+    "Multi-site functional neuroimaging",
+    "Uncertainty quantification",
+    "Decision curve analysis",
+    "Brain connectivity"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Patil, Ratna",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India"
+    },
+    {
+      "name": "Sinkar, Yogita",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India"
+    },
+    {
+      "name": "Agrawal, Mohit",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India"
+    },
+    {
+      "name": "Agrawal, Tanay",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India"
+    },
+    {
+      "name": "Bhandare, Shreyash",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India"
+    },
+    {
+      "name": "Bagade, Vibhav",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mohit-ccreate/autism/tree/v1.0-ijai",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.24432/C5F019",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.24432/C5V89T",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.24432/C5659W",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Reproducibility archive for IJ-AI submission (GitHub Mohit-ccreate/autism branch main, tag v1.0-ijai, commit fbda176f1ca4c7e7e464617a40fd6600117b875f)."
+}

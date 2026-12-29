@@ -1,0 +1,47 @@
+COMMENTS FOR THE EDITOR
+IAES International Journal of Artificial Intelligence (IJ-AI)
+
+Manuscript Title: Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening
+Corresponding Author: Mohit Agrawal (mohit.agrawal24@vit.edu)
+Co-Authors: Ratna Patil, Yogita Sinkar, Tanay Agrawal, Shreyash Bhandare, Vibhav Bagade
+Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+Second affiliation (Yogita Sinkar): Department of Artificial Intelligence & Data Science, Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India
+
+--------------------------------------------------------------------------------
+1. ORIGINALITY AND PRIOR CONFERENCE SUBMISSION
+--------------------------------------------------------------------------------
+We confirm that this manuscript is original, has not been published in any journal, conference proceedings or preprint server, and is not under consideration elsewhere. In the interest of full transparency, we disclose that a preliminary version of this work, titled "A Methodological Audit and Reproducible Benchmark of Machine Learning for Autism Screening: Behavioral Tautologies, Scanner Generalization, and Uncertainty-Aware Decision Support", was uploaded in Springer LNCS format to the 10th International Conference on Innovative Computing and Communication (ICICC-2027). The authors have withdrawn that submission and will not register for or publish in the conference, so the conference version will not be published or indexed.
+
+This IJ-AI manuscript is a substantially rewritten and extended study. It adds: (1) a fold-isolated calibration audit of Temperature Scaling, Platt Scaling and Isotonic Regression; (2) Mondrian and sex-conditional conformal prediction across the questionnaire and neuroimaging cohorts, with a subgroup parity analysis; (3) an eight-model leave-one-site-out versus random cross-validation comparison with Holm-adjusted DeLong, McNemar and Friedman tests and 10,000 permutations; (4) Bayes prior-odds prevalence adjustment with decision curve analysis at 10% and 2% prevalence; and (5) minimal-battery, cross-age transfer and multi-configuration scanner-site probing analyses.
+
+All datasets are public and de-identified. The audit code, MIT licence and logged metric outputs are hosted at https://github.com/Mohit-ccreate/autism (tag v1.0-ijai, commit fbda176f1ca4c7e7e464617a40fd6600117b875f).
+
+--------------------------------------------------------------------------------
+2. GENERATIVE AI USE DISCLOSURE
+--------------------------------------------------------------------------------
+In accordance with IAES policy on generative artificial intelligence, the authors disclose the following uses. (i) The Antigravity agentic AI coding assistant was used between September 29, 2026 and December 5, 2026 for Python code refactoring, checking bibliographic metadata against Crossref, OpenAlex and DataCite DOI registries, suggesting and verifying references, identifying candidate independent reviewers from public sources, and restructuring, editing and formatting the manuscript into the journal template. (ii) Claude Sonnet 5.5 (Anthropic) was used on December 5, 2026 for planning, drafting and editing the title, abstract and text, preparing instructions for the coding assistant, and reviewing its outputs. No other generative AI tools were used by the authors. No AI tool is listed as an author. The authors reviewed and verified all content, data, code, statistical analyses and citations, and take full responsibility for the integrity and accuracy of the work.
+
+--------------------------------------------------------------------------------
+3. RECOMMENDED INDEPENDENT PEER REVIEWERS
+--------------------------------------------------------------------------------
+Each suggested reviewer holds an institutional academic email verified on an official profile or corresponding-author article page, belongs to an institution independent of Vishwakarma Institute of Technology and distinct from the other nominees, and has no co-authorship with any submitting author over the past five years.
+
+Note: Dr. Dustin Scheinost (Ref. [14]), Prof. Stefano Diciotti (Ref. [19]), and Prof. Stephen Bates (Ref. [24]) each authored a paper cited in the manuscript and have no co-authorship with the submitting authors.
+
+1. Dr. Dustin Scheinost, Ph.D.
+   Institution: Yale School of Medicine & Yale Child Study Center, New Haven, CT, USA
+   Email: dustin.scheinost@yale.edu
+   Expertise: Connectome-based predictive modeling, neuroimaging data leakage, and reproducible multi-site biomarker validation (Ref. [14]).
+   Verification URL: https://medicine.yale.edu/profile/dustin-scheinost/
+
+2. Prof. Stefano Diciotti, Ph.D.
+   Institution: Department of Electrical, Electronic, and Information Engineering "Guglielmo Marconi", University of Bologna, Bologna, Italy
+   Email: stefano.diciotti@unibo.it
+   Expertise: Multi-center MRI harmonization, ComBat batch-effect confounding, and cross-site neuroimaging generalization (Ref. [19]).
+   Verification URL: https://www.nature.com/articles/s41597-023-02421-7
+
+3. Prof. Stephen Bates, Ph.D.
+   Institution: Department of Electrical Engineering and Computer Science (EECS), Massachusetts Institute of Technology (MIT), Cambridge, MA, USA
+   Email: s_bates@mit.edu
+   Expertise: Distribution-free conformal prediction, uncertainty quantification, and selective inference under shift (Ref. [24]).
+   Verification URL: https://www.eecs.mit.edu/people/stephen-bates/

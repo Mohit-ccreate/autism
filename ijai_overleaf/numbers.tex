@@ -1,0 +1,90 @@
+% Verified Empirical Macros for IJ-AI Manuscript
+% Sourced directly from results/paper_facts.json, results/benchmark_leaderboard.json,
+% and results/ijai_upgrades/*.json
+
+% === Tabular Questionnaire Cohorts ===
+\newcommand{\RawTotalCount}{2{,}154}
+\newcommand{\RetainedTotalCount}{1{,}876}
+\newcommand{\PurgedTotalCount}{278}
+\newcommand{\DiscordantCount}{0}
+\newcommand{\ConcordancePct}{100.0}
+
+\newcommand{\AdultRawCount}{704}
+\newcommand{\AdultPurgedCount}{37}
+\newcommand{\AdultRetainedCount}{667}
+\newcommand{\AdultASDCount}{175}
+\newcommand{\AdultTDCount}{492}
+\newcommand{\AdultCleanAUROC}{0.5801}
+\newcommand{\AdultTIRaw}{0.8398}
+
+\newcommand{\AdolescentRawCount}{104}
+\newcommand{\AdolescentPurgedCount}{7}
+\newcommand{\AdolescentRetainedCount}{97}
+\newcommand{\AdolescentASDCount}{56}
+\newcommand{\AdolescentTDCount}{41}
+\newcommand{\AdolescentCleanAUROC}{0.5180}
+\newcommand{\AdolescentTIRaw}{0.9637}
+
+\newcommand{\ChildRawCount}{292}
+\newcommand{\ChildPurgedCount}{30}
+\newcommand{\ChildRetainedCount}{262}
+\newcommand{\ChildASDCount}{119}
+\newcommand{\ChildTDCount}{143}
+\newcommand{\ChildCleanAUROC}{0.4473}
+\newcommand{\ChildTIRaw}{1.1054}
+
+\newcommand{\ToddlerRawCount}{1{,}054}
+\newcommand{\ToddlerPurgedCount}{204}
+\newcommand{\ToddlerRetainedCount}{850}
+\newcommand{\ToddlerASDCount}{618}
+\newcommand{\ToddlerTDCount}{232}
+\newcommand{\ToddlerCleanAUROC}{0.5527}
+\newcommand{\ToddlerTIRaw}{0.8946}
+
+% === ABIDE-I Neuroimaging Benchmark (reconciled to results/benchmark_leaderboard.json) ===
+\newcommand{\AbideTotalSubjects}{854}
+\newcommand{\AbideSiteCount}{20}
+\newcommand{\AbidePhysicalCenters}{17}
+\newcommand{\AbideASDCount}{398}
+\newcommand{\AbideTDCount}{456}
+\newcommand{\AbideMajorityBaseRate}{19.91}
+\newcommand{\AbideMajoritySite}{NYU}
+\newcommand{\AbideMajorityCount}{170}
+\newcommand{\AbideMajorityClassRate}{53.4}
+
+\newcommand{\LosoHeadlineAcc}{61.71}
+\newcommand{\LosoHeadlineAUROC}{0.6593}
+\newcommand{\RandomCvLRAcc}{62.72}
+\newcommand{\RandomCvLRAUROC}{0.6728}
+\newcommand{\GeneralizationGap}{+0.0135}
+
+\newcommand{\PermutationB}{10{,}000}
+\newcommand{\PermutationExceedances}{0}
+\newcommand{\PermutationP}{0.00010}
+
+% === Harmonization (ComBat) ===
+\newcommand{\CombatDelta}{+0.0096}
+\newcommand{\CombatDeltaLow}{-0.0071}
+\newcommand{\CombatDeltaHigh}{0.0260}
+\newcommand{\CombatHolmP}{1.0000}
+
+% === Site Decoding Probe Configurations ===
+\newcommand{\SiteProbeOriginalAcc}{64.87}
+\newcommand{\SiteProbeOriginalLow}{61.61}
+\newcommand{\SiteProbeOriginalHigh}{68.00}
+\newcommand{\SiteProbeRawRevisionAcc}{75.76}
+\newcommand{\SiteProbeRawRevisionLow}{72.95}
+\newcommand{\SiteProbeRawRevisionHigh}{78.69}
+\newcommand{\SiteProbeDeconfoundedAcc}{73.54}
+\newcommand{\SiteProbeDeconfoundedLow}{70.61}
+\newcommand{\SiteProbeDeconfoundedHigh}{76.46}
+\newcommand{\SiteProbePhenoLR}{22.13}
+\newcommand{\SiteProbePhenoRF}{27.17}
+
+% === Conformal Prediction (Existing & Per-Fold Mondrian Upgrades) ===
+\newcommand{\ConformalVOneCoverage}{87.00}
+\newcommand{\ConformalVOneMeanSize}{1.595}
+\newcommand{\ConformalVTwoCoverage}{89.58}
+\newcommand{\ConformalVThreeCoverage}{89.70}
+\newcommand{\NCalSum}{3{,}238}
+\newcommand{\NCalPerFoldRange}{136\text{--}169}

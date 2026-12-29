@@ -1,0 +1,476 @@
+\documentclass{iaesarticle}
+
+%% Layout and typography required by IAES International Journal of Artificial Intelligence (IJ-AI)
+\setlength{\headsep}{0.15in}
+\usepackage{amsmath, amsfonts, amssymb, float, fancyhdr}
+\usepackage[figuresright]{rotating}
+\usepackage{authblk, graphicx, indentfirst, lastpage}
+\usepackage{pifont}
+\renewcommand{\Authsep}{, }
+\renewcommand{\Authand}{, }
+\renewcommand{\Authands}{, }
+\setlength{\affilsep}{0cm}
+\renewcommand\Authfont{\normalsize}
+\renewcommand\Affilfont{\fontsize{8}{10}\mdseries}
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]\hfill}
+\renewcommand\AB@authnote[1]{\textsuperscript{\normalfont\bfseries#1}}
+\makeatother
+\usepackage[left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm, headheight=35pt, includehead, includefoot]{geometry}
+\usepackage[font=normalsize, justification=centering]{caption}
+\captionsetup{labelsep=period, skip=4pt}
+\usepackage{titlesec}
+\usepackage[table]{xcolor}
+\titleformat{\section}
+{\normalfont\normalsize\bfseries\uppercase}{\thesection}{1.7em}{}
+\titleformat{\subsection}
+{\normalfont\normalsize\bfseries}{\thesubsection}{.95em}{}
+\titleformat{\subsubsection}
+{\normalfont\mdseries}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0cm}{0.22cm}{0.04cm}
+\titlespacing*{\subsection}{0cm}{0.13cm}{0.03cm}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}}
+\usepackage{enumitem}
+\usepackage{cite}
+\renewcommand\citepunct{], [}
+\renewcommand\citedash{]--[}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch 1.2em
+
+%% Dynamic 3x4 cm biography photo macro (renders portrait if present, placeholder box if missing)
+\newcommand{\authorphoto}[1]{%
+  \IfFileExists{photos/#1}{%
+    \includegraphics[width=3cm,height=4cm]{photos/#1}%
+  }{%
+    {\setlength{\fboxsep}{0pt}\fbox{\parbox[c][4cm][c]{3cm}{\centering\scriptsize Author Portrait\\(3$\times$4\,cm)}}}%
+  }%
+}
+\newenvironment{bioentry}[1]{%
+  \par\noindent\begin{minipage}[t][4.1cm][c]{3.05cm}\centering\authorphoto{#1}\end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{12.1cm}\small\vspace{0pt}%
+}{%
+  \end{minipage}\par\vspace{0.35em}%
+}
+
+%% Leave copyright and issue metadata to editor
+\CopyrightLine[]{}{\textit{This is an open access article under the \textcolor{blue}{\underline{CC BY-SA}} license.}\vspace{.5em}}
+
+%% Authors
+\author[1]{\bfseries Ratna Patil}
+\author[2]{\bfseries Yogita Sinkar}
+\author[1]{\bfseries Mohit Agrawal}
+\author[1]{\bfseries Tanay Agrawal}
+\author[1]{\bfseries Shreyash Bhandare}
+\author[1]{\bfseries Vibhav Bagade}
+
+%% Affiliations
+\affil[1]{Department of Artificial Intelligence \& Data Science, Vishwakarma Institute of Technology, Pune 411037, India}
+\affil[2]{Department of Artificial Intelligence \& Data Science, Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India}
+
+%% Title and running short title
+\title{Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening}
+\shorttitle{Behavioral Tautologies, Scanner Leakage, and Conformal Calibration ... (Ratna Patil)}
+
+\begin{document}
+\setcounter{page}{1}
+\setlength{\parindent}{1.27cm}
+\pagestyle{fancy}
+\fancyhfoffset{0cm}
+
+%% Journal info
+\journalname{IAES International Journal of Artificial Intelligence (IJ-AI)}
+\journalshortname{Int J Artif Intell}
+\journalhomepage{http://ijai.iaescore.com}
+\vol{99}
+\no{1}
+\months{Month}
+\years{2099}
+\issn{2252-8938}
+\DOI{10.11591}
+\pagefirst{1}
+\pagelast{\pageref{LastPage}}
+
+\maketitle
+
+\hrule
+\vspace{.1em}
+\hrule
+\vspace{.4em}
+\noindent
+\parbox[t][][s]{0.315\textwidth}{%
+\textbf{Article Info}
+\vspace{.35em}
+\hrule
+\vspace{.35em}
+\begin{history}
+\vspace{.2em}
+Received month dd, yyyy
+
+Revised month dd, yyyy
+
+Accepted month dd, yyyy
+\vspace{.3em}
+\end{history}
+\vspace{.35em}
+\hrule
+\vspace{.35em}
+\begin{keyword}
+\vspace{.2em}
+Neurodevelopmental disorder \sep
+Machine learning reproducibility \sep
+Circular labeling \sep
+Multi-site functional neuroimaging \sep
+Uncertainty quantification \sep
+Decision curve analysis \sep
+Brain connectivity
+\vspace{.2em}
+\end{keyword}
+\vspace{\fill}
+}
+\parbox{0.020\textwidth}{\hspace{0.5em}}
+\parbox[t][][s]{0.65\textwidth}{%
+\begin{abstract}
+\vspace{.15em}
+Machine learning for autism screening is often reported with near-perfect accuracy, yet evaluation flaws may inflate performance. This study audited four public questionnaire cohorts (1,876 unique records after duplicate removal) and 854 participants from the first Autism Brain Imaging Data Exchange resting-state functional magnetic resonance imaging release, spanning 20 site labels from 17 centers. Questionnaire labels equaled thresholded item sums in every record, so accuracy of 91.13\% to 99.78\% was circular; demographics alone gave an area under the receiver operating characteristic curve of 0.447 to 0.580. Under leave-one-site-out validation, eight model families reached areas of 0.609 to 0.700, and random forest differed significantly from logistic regression after multiplicity correction. Batch-effect harmonization produced no statistically significant gain, whereas connectomes identified the scanner site with 64.87\% to 75.76\% accuracy against a 19.91\% base rate. Platt scaling reduced expected calibration error from 0.2142 to 0.0550. Standard conformal prediction under-covered held-out sites (87.00\% against a 90\% target) and gave minority classes only 62.86\% and 72.41\% coverage in two questionnaire cohorts; class-conditional Mondrian calibration raised those questionnaire minority coverages above 90.8\%, while neuroimaging Mondrian reached 88.44\% to 88.82\%. Decision curve analysis showed negligible net benefit at 2\% community prevalence.
+\end{abstract}
+}
+\parbox[l]{\textwidth}{%
+\rule{0.275\textwidth}{0.5pt} \hspace{0.5cm} \hrulefill
+\\
+\emph{\textbf{Corresponding Author:}}
+\vspace{.25em}\\
+Mohit Agrawal\\
+Department of Artificial Intelligence \& Data Science, Vishwakarma Institute of Technology\\
+Pune 411037, India\\
+Email: mohit.agrawal24@vit.edu
+}
+\vspace{.35em}
+\hrule
+\vspace{.1em}
+\hrule
+
+% =======================================================================
+\section{Introduction}
+% =======================================================================
+
+Long referral waits hinder early Autism Spectrum Disorder (ASD) care, fueling interest in machine learning screening~\cite{maenner2023,reilly2025}. Research centers mainly on two public archives: short AQ-10 inventories (Autism-Spectrum Quotient 10-item Adult, Adolescent, and Child scales) alongside toddler checklists (Quantitative Checklist for Autism in Toddlers, Q-CHAT-10)~\cite{allison2012,nice_cg142,thabtah2018ijmi,thabtah2020}, plus resting-state functional magnetic resonance imaging (rs-fMRI) connectomes from ABIDE-I (Autism Brain Imaging Data Exchange)~\cite{di2014}. Published behavioral accuracies regularly exceed 95\%~\cite{thabtah2018ijmi,thabtah2020,benammar2026}, while deep autoencoders reach 70\%--82\% on neuroimaging~\cite{heinsfeld2018,eslami2019}; recent graph transformers evaluate similar ABIDE splits~\cite{kan2022bnt}.
+
+Real-world clinical adoption nevertheless lags behind benchmark scores~\cite{reilly2025}. Methodological audits attribute that gap to target tautologies and cross-validation (CV) leakage~\cite{kapoor2023,kapoor2024,rosenblatt2024}. Behavioral models typically consume the ten exact items whose arithmetic total creates the label~\cite{benammar2026,onyango2026}, whereas pooled magnetic resonance imaging (MRI) pipelines often normalize across scanners or use random splits without probing acquisition footprints~\cite{abraham2017,pomponio2020,traut2022,marzi2024,bai2026}.
+
+Headline AUROC values neglect four clinical prerequisites: calibrated probabilities~\cite{guo2017,vancalster2019}, finite-sample conformal abstention~\cite{vovk2005,angelopoulos2023,yang2024} amid site shift~\cite{tibshirani2019,barber2023,kwon2026,zhou2026,akansha2026}, subgroup balance, and net benefit from Decision Curve Analysis (DCA)~\cite{vickers2006,vickers2019} near a ~2.76\% population rate~\cite{maenner2023}. We assess both data streams inside strict out-of-sample boundaries.
+
+Our study delivers three empirical contributions: (1) auditing duplicate rows, sum-threshold rules, minimal item sets, age generalization, and Leave-One-Site-Out (LOSO) evaluation on 20 ABIDE-I centers across eight learners via permutation and multiplicity testing; (2) pairing in-fold recalibration with Mondrian plus sex-conditional conformal deferral across scanners; and (3) deriving Bayes-reweighted predictive values and DCA utility at realistic low base rates.
+
+% =======================================================================
+\section{Method}
+% =======================================================================
+
+\subsection{Audited Datasets and Duplicate Pruning}
+We audit four public behavioral screening archives---UCI (University of California, Irvine) Adult~\cite{uci_adult}, Adolescent~\cite{uci_adolescent}, and Child~\cite{uci_child}, plus Kaggle Toddler Q-CHAT-10~\cite{thabtah2018toddler} totaling 2,154 rows (Table 1)---paired with ABIDE-I rs-fMRI~\cite{di2014}. Each tabular entry pairs $A_1$--$A_{10}$ binary items with family ASD history, neonatal jaundice, sex, age, and portal-assigned screening flags rather than ADI-R (Autism Diagnostic Interview--Revised) or ADOS (Autism Diagnostic Observation Schedule) evaluations. Removing duplicated (label, sex, age, $A_1$--$A_{10}$) rows excludes 278 entries (12.9\% of rows), leaving 1,876 unique individuals. Neuroimaging relies on CC200 (200-region Craddock atlas) timeseries distributed by PCP (Preprocessed Connectomes Project) using CPAC (Configurable Pipeline for the Analysis of Connectomes)~\cite{pcp2013,craddock2012}. Excluding 2 unreadable files and 15 Not-a-Number (NaN) matrices out of 871 scans yields N = 854 participants (456 controls, 398 ASD; 53.4\% majority; 140 female, 714 male) from 17 centers coded as 20 sites, providing 19,900 Fisher-z correlations, Full-Scale Intelligence Quotient (FIQ), mean framewise displacement (FD)~\cite{power2014methods}, and DSM-IV (Diagnostic and Statistical Manual of Mental Disorders, 4th ed.) labels.
+
+\begin{table}[t]
+\centering
+\caption{Audited behavioral screening and multi-site neuroimaging cohorts}
+\label{tab:cohorts}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrl}
+\toprule
+\textbf{Dataset} & \textbf{Modality} & \textbf{Raw $N$} & \textbf{Clean $N$} & \textbf{ASD $n$ (\%)} & \textbf{Label Basis (Features)} \\
+\midrule
+UCI Adult~\cite{uci_adult} & AQ-10 & 704 & 667 & 175 (26.2\%) & $\sum A_1\text{..}A_{10} \ge 7$ (web screen; 10 items + 4 demo) \\
+UCI Adolescent~\cite{uci_adolescent} & AQ-10 & 104 & 97 & 56 (57.7\%) & $\sum A_1\text{..}A_{10} \ge 7$ (web screen; 10 items + 4 demo) \\
+UCI Child~\cite{uci_child} & AQ-10 & 292 & 262 & 119 (45.4\%) & $\sum A_1\text{..}A_{10} \ge 7$ (web screen; 10 items + 4 demo) \\
+Kaggle Toddler~\cite{thabtah2018toddler} & Q-CHAT-10 & 1,054 & 850 & 618 (72.7\%) & $\sum A_1\text{..}A_{10} \ge 4$ (web screen; 10 items + 4 demo) \\
+ABIDE-I CC200~\cite{di2014,pcp2013} & rs-fMRI (20 sites) & 871 & 854 & 398 (46.6\%) & Clinical site DSM-IV dx (19,900 Fisher-$z$ edges) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leakage Regimes, Site Validation, and Confound Probes}
+Behavioral experiments run five 5-fold stratified repeats for LightGBM, Extra Trees, Random Forest (RF), Small Multilayer Perceptron (MLP), SVM with a linear kernel (Linear SVM), and logistic regression with L2 penalty (L2-LR; C = 0.1) under three setups: (C1) duplicate-retained tables including summed totals, global scaling, and oversampling; (C2) unique respondents using demographics alongside items $A_1$--$A_{10}$ scaled inside training folds; and (C3) clean demographics alone, augmented with top-k subset curves (k = 10, 8, 6, 5, 4, 3) and cross-age AQ-10 transfers. Across all N = 854 ABIDE-I scans, eight algorithms---adding Tangent Space LR (evaluated under LOSO) and an empirical autoencoder modeled on Heinsfeld et al.~\cite{heinsfeld2018}---run under 5-seed Random CV and 20-site LOSO using in-fold scaling and top-250 ANOVA (Analysis of Variance) screening. Ablations contrast pre-CV global scaling (A1) with isolated Random CV (A2), LOSO (A3), and unsupervised training-site ComBat~\cite{pomponio2020,johnson2007}. Inference applies B = 10,000 within-site label permutations via p = (1 + b)/(1 + B)~\cite{phipson2010}, paired with multi-site Friedman, McNemar, and Holm-adjusted DeLong tests~\cite{delong1988}. Twenty-class site probes evaluate phenotypic covariates alone, two (k, C) hyperparameter settings, and OLS (Ordinary Least Squares) fold-isolated deconfounding across FIQ, FD, sex, and age.
+
+\subsection{Isolated Recalibration, Conformal Deferral, and Clinical Utility}
+From each training split, a 20\% slice provides held-in calibration scores (136--169 scans per ABIDE-I fold; pooled $n_{\text{cal}}$ = 3,238). Isotonic Regression, Logistic Platt Scaling, and Temperature Scaling~\cite{guo2017} fit exclusively on those slices and are evaluated out-of-sample via Expected Calibration Error (ECE) over 15 bins and Brier scores~\cite{vancalster2019}. Defining nonconformity $s(x, y) = 1 - \hat{p}(y \mid x)$ for $\alpha \in \{0.10, 0.05\}$, pooled Least Ambiguous Classifier (LAC) sets a single global threshold, whereas class-conditional Mondrian calibration~\cite{vovk2005,angelopoulos2023} computes separate quantiles ($q_0$, $q_1$) producing $\{1\}$ Referral, $\{0\}$ Monitoring, or $\{0,1\}$ Specialist Review sets. Across target rates $\pi_{\text{tgt}} \in \{0.10, 0.03, 0.02, 0.01\}$ relative to sample prevalence $\pi_{\text{obs}}$, Bayes prior-odds updating (1) and DCA~\cite{vickers2006,vickers2019} net benefit (NB) in (2) apply case weights $w_{i} \in \{\pi_{\mathrm{tgt}}/\pi_{\mathrm{obs}},\, (1-\pi_{\mathrm{tgt}})/(1-\pi_{\mathrm{obs}})\}$ summing to $W = \sum_i w_i$:
+\begin{equation}
+\tilde{p}_i = \frac{o_i r}{1 + o_i r},\; o_i = \frac{\hat{p}_i}{1 - \hat{p}_i},\; r = \frac{\pi_{\mathrm{tgt}} / (1 - \pi_{\mathrm{tgt}})}{\pi_{\mathrm{obs}} / (1 - \pi_{\mathrm{obs}})}
+\end{equation}
+\begin{equation}
+\mathrm{NB}(p_t) = \frac{\mathrm{TP}(p_t)}{W} - \frac{\mathrm{FP}(p_t)}{W}\left[\frac{p_t}{1 - p_t}\right]
+\end{equation}
+
+% =======================================================================
+\section{Results and Discussion}
+% =======================================================================
+
+\subsection{Circular Behavioral Rules, Subset Redundancy, and Age Transfer}
+Every one of the 1,876 unique profiles obeys sum-threshold rules without discrepancy (Q-CHAT-10 $\ge$ 4 Toddler; AQ-10 $\ge$ 7 Child, Adolescent, Adult), above the $\ge$ 6 United Kingdom clinical cutoff~\cite{allison2012,nice_cg142,benammar2026}. In Table 2 (5-seed L2-LR), C1 (unseeded LightGBM and RF reach 100.00\%) and item-based C2 (Area Under the Receiver Operating Characteristic curve [AUROC] 0.9894--1.0000) collapse to 0.4473--0.5801 on C3 demographics (other clean models span 0.415--0.587). Grouping duplicated vectors (d = 0) leaves Toddler/Adult L2-LR at 100.00\%, cuts Adolescent (n = 97) to 91.75\% from 97.94\%, and drops trees 2--8 points, showing linear models still absorb duplicate inflation. Cross-age C3 demographics fail transfer (0.499--0.581 AUROC; 0.409 dropping age on Child$\to$Adult), while item models sustain 0.999--1.000 AUROC via the $\ge$ 7 rule. Figure 1(a) shows five leading items (usually $A_{10}$, $A_{9}$, $A_{5}$, $A_{4}$) yield 0.9215--0.9593 AUROC---recovering the scoring formula rather than autism traits.
+
+\begin{table}[t]
+\centering
+\caption{Questionnaire leakage ablation (5-fold CV $\times$ 5 seeds, L2-LR means)}
+\label{tab:tab_leakage}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Cohort} & \textbf{Condition (5-Seed Mean)} & \textbf{Eval $N^*$} & \textbf{AUROC [95\% CI]} & \textbf{Acc.\ (\%)} & \textbf{Brier} \\
+\midrule
+Adult (667) & C1: Leaky Score + Global Prep & 1,030 & 1.0000 [1.000, 1.000] & 99.59 & 0.0153 \\
+ & C2: Items Only ($A_1$..$A_{10}$ + Demo) & 667 & 0.9998 [1.000, 1.000] & 99.10 & 0.0225 \\
+ & C3: Leak-Free Demographics Only & 667 & 0.5801 [0.558, 0.602] & 73.31 & 0.1912 \\
+\midrule
+Adolesc.\ (97) & C1: Leaky Score + Global Prep & 126 & 0.9975 [0.995, 0.999] & 97.78 & 0.0491 \\
+ & C2: Items Only ($A_1$..$A_{10}$ + Demo) & 97 & 0.9894 [0.982, 0.995] & 91.13 & 0.0778 \\
+ & C3: Leak-Free Demographics Only & 97 & 0.5180 [0.465, 0.566] & 53.81 & 0.2482 \\
+\midrule
+Child (262) & C1: Leaky Score + Global Prep & 302 & 1.0000 [1.000, 1.000] & 99.60 & 0.0335 \\
+ & C2: Items Only ($A_1$..$A_{10}$ + Demo) & 262 & 0.9998 [1.000, 1.000] & 99.39 & 0.0449 \\
+ & C3: Leak-Free Demographics Only & 262 & 0.4473 [0.417, 0.478] & 52.67 & 0.2544 \\
+\midrule
+Toddler (850) & C1: Leaky Score + Global Prep & 1,456 & 1.0000 [1.000, 1.000] & 99.78 & 0.0133 \\
+ & C2: Items Only ($A_1$..$A_{10}$ + Demo) & 850 & 1.0000 [1.000, 1.000] & 99.67 & 0.0224 \\
+ & C3: Leak-Free Demographics Only & 850 & 0.5527 [0.534, 0.572] & 72.68 & 0.1973 \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize $^*$C1 uses un-deduplicated rows + global pre-CV oversampling; confidence interval (CI) from 5-seed bootstrap.}\\
+\multicolumn{6}{l}{\scriptsize Single-seed C1 RF and LightGBM reached 100.00\% accuracy across all four cohorts.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig1_minimal_battery_leakage.png}
+\caption{Minimal behavioral subset AUROC (a) alongside ABIDE-I preprocessing leakage effects (b).}
+\label{fig:battery_ablation}
+\end{figure}
+
+\subsection{Scanner Confounding and Cross-Site Connectome Benchmarks}
+Across 20 ABIDE-I sites (N = 854), pre-CV global ANOVA and ComBat (A1, Fig. 1(b)) inflate L2-LR (AUROC 0.7378; 67.10\% accuracy) over isolated Random CV (A2: 0.6728, 62.72\%) and LOSO (A3: 0.6593, 61.71\%; 0 exceedances across B = 10,000 permutations, p = 0.00010). Among eight models (Fig. 2, Table 3), RF (0.7003 AUROC) and LightGBM (0.6992) top LOSO and exceed L2-LR (Holm DeLong p = 0.0239, 0.0261; Friedman $\chi^2$ = 42.37, p = 4.42 $\times$ $10^{-7}$), though overlapping 95\% CIs (0.639--0.735) preclude rigid ranking. In-fold prep restricts Random-CV optimism over LOSO to $-$0.0135 to +0.0135 AUROC (+0.0124 Linear SVM), and unsupervised in-fold ComBat shows no significant shift ($\Delta$ = +0.0096 AUROC, Holm p = 1.0000; 95\% CI [$-$0.0071, +0.0260] spanning zero at N = 854). Table 4 nonetheless reveals 64.87\%--75.76\% site accuracy vs.\ a 19.91\% New York University (NYU) baseline, holding at 73.54\% after in-fold OLS deconfounding~\cite{abraham2017,marzi2024}.
+
+\begin{table}[t]
+\centering
+\caption{ABIDE-I connectome benchmark comparing 20-site LOSO and Random CV}
+\label{tab:abide_leaderboard}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model Family} & \textbf{LOSO AUROC [95\% CI]} & \textbf{LOSO Acc.} & \textbf{Rand-CV AUROC (Acc.)} & \textbf{DeLong $p_{\text{Holm}}$} & \textbf{McNemar $p$} \\
+\midrule
+Random Forest & 0.7003 [0.6648, 0.7346] & 65.11\% & 0.6998 (64.12\%) & 0.0239 & 0.0406 \\
+LightGBM & 0.6992 [0.6654, 0.7353] & 64.29\% & 0.7019 (64.82\%) & 0.0261 & 0.1395 \\
+Extra Trees & 0.6867 [0.6495, 0.7217] & 63.11\% & 0.6959 (64.40\%) & 0.1122 & 0.4344 \\
+Heinsfeld Autoencoder & 0.6820 [0.6453, 0.7181] & 62.65\% & 0.6685 (62.60\%) & 0.0867 & 0.5361 \\
+Linear SVM & 0.6765 [0.6390, 0.7143] & 63.11\% & 0.6888 (63.89\%) & 0.0261 & 0.2010 \\
+Small MLP & 0.6671 [0.6289, 0.7026] & 61.83\% & 0.6724 (62.55\%) & 0.3899 & 1.0000 \\
+Logistic Reg.\ (L2, Ref.) & 0.6593 [0.6212, 0.6979] & 61.71\% & 0.6728 (62.72\%) & --- & --- \\
+Tangent Space LR & 0.6092 [0.5698, 0.6475] & 59.72\% & --- & 0.0971 & 0.3904 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.775\textwidth]{figures/fig2_loso_vs_random.png}
+\caption{Cross-site LOSO vs.\ 5-seed Random-CV AUROC with 95\% intervals across eight classifiers.}
+\label{fig:loso_random}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Multi-configuration 20-site scanner probe on ABIDE-I ($N = 854$)}
+\label{tab:site_probes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrc}
+\toprule
+\textbf{Probe Configuration} & \textbf{Preprocessing \& CV Protocol} & \textbf{Acc.\ (\%)} & \textbf{95\% CI (\%)} \\
+\midrule
+Majority-Site Baseline (NYU, 170/854) & Constant majority-site predictor & 19.91 & --- \\
+Phenotype-Only LR / RF & 5-fold CV (Age, Sex, FD, FIQ) & 22.13 / 27.17 & --- \\
+Default Connectome Probe ($k=200, C=0.1$) & In-fold ANOVA + Scaler, 5-fold CV & 64.87 & [61.61, 68.00] (Wilson) \\
+Tuned Connectome Probe ($k=500, C=1.0$)$^*$ & In-fold ANOVA + Scaler, 5-fold CV & 75.76 & [72.95, 78.69] (Bootstrap) \\
+In-Fold Deconfounded Probe ($k=500, C=1.0$)$^*$ & In-fold OLS residualized (Age, Sex, FD, FIQ) & 73.54 & [70.61, 76.46] (Bootstrap) \\
+\bottomrule
+\multicolumn{4}{l}{\scriptsize $^*$Parameters ($k = 500$, $C = 1.0$) tuned on the same 5-fold CV split carry mild optimism relative to default ($k = 200$, $C = 0.1$).}
+\end{tabular}}
+\end{table}
+
+\subsection{Calibration Quality, Stratified Conformal Triage, and Community Utility}
+Uncalibrated ABIDE-I LOSO L2-LR outputs suffer substantial miscalibration (Table 5: Brier = 0.2871; ECE = 0.2142). In-fold Platt scaling trims ECE by 74\% to 0.0550 (Isotonic: 0.0777; Temperature: 0.0906) and improves Toddler/Adult scores, while tiny Child folds ($n_{\text{cal}}$ = 41--42) overfit (0.0691 $\to$ 0.1248). In imbalanced tabular sets (Fig. 3, Table 5), pooled LAC achieves 90\% aggregate coverage by under-covering minority classes (72.41\% Toddler controls; 62.86\% Adult ASD). Mondrian lifts minority coverage above 90.8\% on Child, Toddler, and Adult (gap $\le$ 2.51\%; Adolescent n = 97 leaves 20.82\% at $n_{\text{cal}}$ = 15), and sex-conditional calibration narrows Adult sex disparity from 11.21 points (95.94\% vs.\ 84.73\%) to 0.88 points (92.81\% vs.\ 91.93\%), with positive/negative predictive values (PPV/NPV) in Table 5.
+
+At $\alpha$ = 0.10 on ABIDE-I LOSO, shared conformal quantiles reach 87.00\% coverage; disjoint calibration gives 88.06\% [85.69\%, 90.16\%] for LAC and 88.64\% [86.32\%, 90.69\%] for Mondrian (class coverages 88.44\%--88.82\%, 68.71\% singleton accuracy, 63.7\% deferral), compared with 89.58\%--89.70\% under site-grouped folds, evidencing cross-scanner shift~\cite{tibshirani2019,barber2023}. Per-site Clopper--Pearson intervals (Fig. 4; n = 8--170: 11 sites below 85\%, 5 within 85\%--95\%, 4 above 95\%) reflect small-n variance rather than valid local guarantees, while larger cohorts generalize better (n $\ge$ 50: 0.703 vs.\ 0.610 AUROC).
+
+\begin{table}[t]
+\centering
+\caption{Calibration diagnostics and Standard vs.\ Mondrian conformal triage ($\alpha = 0.10$)}
+\label{tab:cal_conformal}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Dataset ($N, n_{\text{cal}}$)} & \textbf{Method} & \textbf{Raw ECE} & \textbf{Platt ECE} & \textbf{Marg.} & \textbf{Class 0} & \textbf{Class 1} & \textbf{Defer} & \textbf{Dec.\ Acc.} & \textbf{PPV / NPV$^*$} \\
+\midrule
+ABIDE (854, 136--169) & Std LAC & 0.2142 & 0.0550 & 88.06 & 88.38 & 87.69 & 63.5\% & 67.31\% & 59.2 / 73.1 \\
+ & Mondrian & 0.2142 & 0.0550 & 88.64 & 88.82 & 88.44 & 63.7\% & 68.71\% & 61.4 / 74.2 \\
+\midrule
+Adult (667, 106) & Std LAC & 0.0621 & 0.0523 & 90.10 & 99.80 & 62.86 & 55.5\% & 77.78\% & 0.0 / 78.0 \\
+ & Mondrian & 0.0621 & 0.0523 & 91.45 & 91.67 & 90.86 & 80.2\% & 61.36\% & 37.9 / 75.8 \\
+\midrule
+Toddler (850, 136) & Std LAC & 0.0331 & 0.0184 & 92.47 & 72.41 & 100.00 & 68.0\% & 76.47\% & 76.5 / --- \\
+ & Mondrian & 0.0331 & 0.0184 & 91.53 & 93.10 & 90.94 & 79.9\% & 74.27\% & 81.6 / 33.3 \\
+\midrule
+Child (262, 41--42) & Std LAC & 0.0691 & 0.1248 & 90.46 & 100.00 & 78.99 & 80.9\% & 50.00\% & --- / 50.0 \\
+ & Mondrian & 0.0691 & 0.1248 & 92.75 & 91.61 & 94.12 & 85.1\% & 61.54\% & 47.8 / 56.3 \\
+\bottomrule
+\multicolumn{10}{l}{\scriptsize $^*$Coverage in \%. Dashes (---) indicate zero singleton $\{1\}$ or $\{0\}$ outputs. ABIDE per-fold $n_{\text{cal}}$ sums to 3,238.}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig3_conformal_mondrian.png}
+\caption{Class-stratified conformal coverage ($\alpha = 0.10$, 90\% dashed target) under Standard LAC vs.\ Mondrian.}
+\label{fig:cal_mondrian}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig4_persite_conformal.png}
+\caption{Per-site ABIDE-I LOSO coverage with 95\% Clopper--Pearson intervals ($<$85\%, 85\%--95\%, $>$95\%).}
+\label{fig:persite_conformal}
+\end{figure}
+
+Reweighting out-of-fold scores via Bayes odds (Table 6), adopting 2\% as a conservative round prevalence near the ~2.76\% cited from~\cite{maenner2023}, lowers RF PPV to 3.15\% (Adult Demo 3.64\%; L2-LR 2.95\%) with minimal DCA benefit.
+
+\begin{table}[htbp]
+\centering
+\caption{Bayes prevalence-adjusted PPV/NPV and Decision Curve Analysis (DCA) summary}
+\label{tab:dca_summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model / Cohort} & \textbf{Prevalence Basis} & \textbf{Eff.\ Prev.} & \textbf{Youden PPV} & \textbf{Youden NPV} & \textbf{Max DCA Gain} & \textbf{Useful $p_t$ Range} \\
+\midrule
+ABIDE (L2-LR) & Sample Benchmark & 46.60\% & 56.55\% & 66.22\% & $+0.0522$ & $[0.51, 0.60]$ \\
+ & Clinic / Comm.\ (Bayes) & 10\% / 2\% & 14.21\% / 2.95\% & 93.90\% / 98.82\% & $+0.0105$ / $+0.0007$ & $[0.12, 0.17]$ / $[0.03]$ \\
+ABIDE (RF) & Sample Benchmark & 46.60\% & 58.21\% & 75.51\% & $+0.1331$ & $[0.11, 0.73]$ \\
+ & Clinic / Comm.\ (Bayes) & 10\% / 2\% & 15.06\% / 3.15\% & 96.03\% / 99.25\% & $+0.0285$ / $+0.0057$ & $[0.02, 0.24]$ / $[0.01, 0.05]$ \\
+Adult / Toddler & Community (Bayes) & 2.00\% & 3.64\% / 2.26\% & 98.29\% / 98.31\% & 0.0000 / 0.0000 & $[0.01, 0.02]$ / None \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Practical Audit Checklist}
+These safeguards yield 14 checks: (1) test targets vs.\ item sums; (2) report demographics-only baselines; (3) drop exact duplicates; (4) confine identical profiles (d = 0) inside single folds; (5) separate archive rules ($\ge$ 7) from clinical cutoffs (AQ-10 $\ge$ 6); (6) contrast site decoding vs.\ majority-site baselines; (7) enforce LOSO site splits; (8) keep scaling, imputation, and filtering in training folds; (9) fit ComBat without labels; (10) quote exact permutation p-values via (1 + b)/(1 + B); (11) check fold ECE; (12) calibrate sex-conditional and Mondrian deferral; (13) pair Bayes PPV, DCA, and Clopper--Pearson bounds; and (14) archive fixed seeds and tests.
+
+\subsection{Limitations}
+Five limitations qualify these results. First, behavioral outcomes derive from online screening cutoffs rather than ADI-R or ADOS assessments and differ from United Kingdom clinical rules. Second, non-significant ComBat deltas reflect 95\% CIs spanning zero at N = 854 (20 sites), not proof of zero harmonization effect. Third, 2\% prevalence DCA and predictive values reflect Bayes prior-odds projections from benchmarks rather than prospective community screening. Fourth, Mondrian minority coverage above 90.8\% characterizes Child, Toddler, and Adult questionnaires---ABIDE-I LOSO Mondrian reached 88.44\%--88.82\% (88.64\% marginal)---while small sets (Child n = 262, Adolescent n = 97) raise quantile variance. Finally, ABIDE-II CC200 links returned HTTP 404, ABIDE-I omits ethnicity, the autoencoder uses an empirical MLP design, and an exploratory taxonomy~\cite{reilly2025,onyango2026} stays archived unscored.
+
+% =======================================================================
+\section{Conclusion}
+% =======================================================================
+
+High accuracy across automated ASD screening appears consistent with circular target labels and CV leakage rather than diagnostic signal. Across 1,876 unique behavioral profiles, exported labels match item sums in 100.0\% of rows (L2-LR accuracy 91.13\%--99.78\%, AUROC 0.9894--1.0000), whereas uncontaminated demographics drop to 52.67\%--73.31\% accuracy (0.4473--0.5801 AUROC). Across 20 ABIDE-I scanners (N = 854), isolated LOSO learners span 59.72\%--65.11\% accuracy (0.609--0.700 AUROC), with ComBat showing no significant gain ($\Delta$ = +0.0096 AUROC, CI spanning zero) despite 64.87\%--75.76\% site decodability. Fold-isolated Platt scaling cuts ABIDE miscalibration by 74\% (0.2142 $\to$ 0.0550); Mondrian deferral lifts questionnaire minority coverage ($\ge$ 90.8\%) yet confirms ABIDE-I LOSO under-coverage (88.44\%--88.82\% Mondrian; 87.00\% shared). Given +0.0057 DCA net benefit and 3.15\% PPV for top ABIDE RF at 2\% prevalence, these results suggest clinical endpoints, external site validation, conformal deferral, and base-rate DCA would be needed prior to clinical deployment.
+
+% =======================================================================
+% Mandatory Journal Statements
+% =======================================================================
+
+\section*{ACKNOWLEDGMENTS}
+Open cohort releases provided by the ABIDE, PCP, Kaggle, and UCI contributors are gratefully acknowledged.
+
+\section*{FUNDING INFORMATION}
+This research received no external grants or institutional sponsorship.
+
+\section*{AUTHOR CONTRIBUTIONS STATEMENT}
+Individual responsibilities defined under the Contributor Roles Taxonomy (CRediT) appear in Table~\ref{tab:credit}.
+
+\begin{table}[H]
+\centering
+\caption{CRediT author contribution matrix}
+\label{tab:credit}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{lcccccccccccccc}
+\hline
+\textbf{Name of Author} & \cellcolor[HTML]{D8F0F8}\textbf{C} & \cellcolor[HTML]{D8F0F8}\textbf{M} & \textbf{So} & \textbf{Va} & \cellcolor[HTML]{D8F0F8}\textbf{Fo} & \cellcolor[HTML]{D8F0F8}\textbf{I} & \textbf{R} & \textbf{D} & \cellcolor[HTML]{FDE9D9}\textbf{O} & \cellcolor[HTML]{FDE9D9}\textbf{E} & \textbf{Vi} & \textbf{Su} & \textbf{P} & \textbf{Fu} \\
+\hline
+Ratna Patil & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9}\checkmark &  & \checkmark & \checkmark & \\
+Yogita Sinkar & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark &  &  & \\
+Mohit Agrawal & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark &  & \checkmark & \\
+Tanay Agrawal & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark &  &  & \\
+Shreyash Bhandare & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark &  &  & \\
+Vibhav Bagade & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9}\checkmark &  &  &  & \\
+\hline
+\end{tabular}
+\parbox{\textwidth}{\vspace{3pt}\centering\fontsize{7.5}{9}\selectfont
+\textbf{C}: Conceptualization; \textbf{M}: Methodology; \textbf{So}: Software; \textbf{Va}: Validation; \textbf{Fo}: Formal analysis; \textbf{I}: Investigation; \textbf{R}: Resources; \textbf{D}: Data Curation; \textbf{O}: Writing - Original Draft; \textbf{E}: Writing - Review \& Editing; \textbf{Vi}: Visualization; \textbf{Su}: Supervision; \textbf{P}: Project administration; \textbf{Fu}: Funding acquisition.}
+\end{table}
+
+\section*{CONFLICT OF INTEREST STATEMENT}
+No financial or personal competing interests exist.
+
+\section*{INFORMED CONSENT}
+Because all source records were de-identified under originating institutional consents before public release, no human participants were recruited.
+
+\section*{ETHICAL APPROVAL}
+This secondary computational audit of anonymized public datasets complied with Helsinki standards and required no separate institutional review.
+
+\section*{DATA AVAILABILITY}
+Behavioral archives sit under Kaggle \url{https://www.kaggle.com/datasets/fabdelja/autism-screening-for-toddlers} and UCI DOIs \url{https://doi.org/10.24432/C5F019}, \url{https://doi.org/10.24432/C5V89T}, and \url{https://doi.org/10.24432/C5659W}; connectomes derive from PCP~\cite{pcp2013}. Reproducible scripts and metric outputs reside at \url{https://github.com/Mohit-ccreate/autism} (branch \texttt{main}, tag \texttt{v1.0-ijai}, commit \texttt{fbda176f1ca4c7e7e464617a40fd6600117b875f}).
+
+% =======================================================================
+% References (IEEE Style, 8 pt)
+% =======================================================================
+\begingroup
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+% =======================================================================
+% Author Biographies (9 pt / \small with 3x4 cm portraits)
+% =======================================================================
+\clearpage
+\section*{BIOGRAPHIES OF AUTHORS}
+\vspace{-.2em}
+
+\begin{bioentry}{1_ratna.jpg}
+\textbf{Ratna Patil} serves on the faculty of Artificial Intelligence \& Data Science at Vishwakarma Institute of Technology, Pune, India. Her research examines medical data analytics, healthcare machine learning reliability, and clinical decision support. Email: ratna.patil@vit.edu.
+\end{bioentry}
+
+\begin{bioentry}{2_yogita.jpg}
+\textbf{Yogita Sinkar} is a faculty member in the Department of Artificial Intelligence \& Data Science at Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India. Her interests include trustworthy evaluation of machine learning models and artificial intelligence applications in healthcare. Email: yogita.sinkar@vpkbiet.org.
+\end{bioentry}
+
+\begin{bioentry}{3_mohit.jpg}
+\textbf{Mohit Agrawal} is an undergraduate researcher in Artificial Intelligence \& Data Science at Vishwakarma Institute of Technology, Pune, India, studying reproducible neuroimaging benchmarks, conformal prediction, and clinical risk calibration. Email: mohit.agrawal24@vit.edu.
+\end{bioentry}
+
+\begin{bioentry}{4_tanay.jpg}
+\textbf{Tanay Agrawal} is an undergraduate student in Artificial Intelligence \& Data Science at Vishwakarma Institute of Technology, Pune, India, focusing on cross-cohort generalization and decision curve utility evaluation. Email: tanay.agrawal24@vit.edu.
+\end{bioentry}
+
+\begin{bioentry}{5_shreyash.jpg}
+\textbf{Shreyash Bhandare} studies Artificial Intelligence \& Data Science at Vishwakarma Institute of Technology, Pune, India, working on connectome preprocessing, site probes, and pipeline testing. Email: shreyash.bhandare24@vit.edu.
+\end{bioentry}
+
+\begin{bioentry}{6_vibhav.jpg}
+\textbf{Vibhav Bagade} studies Artificial Intelligence \& Data Science at Vishwakarma Institute of Technology, Pune, India, focusing on dataset deduplication and literature verification. Email: vibhav.bagade24@vit.edu.
+\end{bioentry}
+
+\end{document}

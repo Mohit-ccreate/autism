@@ -7,27 +7,32 @@ Addresses Reviewer Item G:
 4. fig3_loso_vs_random (and fig_loso_vs_random_forest): Forest plot of LOSO vs random-CV AUROC per model.
 5. fig_conformal_grouped_bar: Grouped bar chart of conformal coverage, set-size composition, and referral burden.
 6. fig_permutation_histogram: Permutation null histogram for primary LOSO with B=10,000.
+7. fig2_tautology_ablation: AUROC collapse across 4 cohorts without leaking items.
+8. fig5_harmonization: Harmonization comparison across 4 arms with exact delta and Holm p.
 
-Saves: PDF + 300-DPI PNG, colorblind-safe palettes, updates MANIFEST.csv.
+Saves: PDF + 300-DPI PNG in both figures/paper_pack/ and figures/, updates MANIFEST.csv.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Tuple
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
 import seaborn as sns
 from sklearn.linear_model import LogisticRegression
-from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.preprocessing import StandardScaler
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 RESULTS_DIR = BASE_DIR / "results"
 FIG_DIR = BASE_DIR / "figures" / "paper_pack"
+ROOT_FIG_DIR = BASE_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
+ROOT_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication style
 plt.rcParams.update({
@@ -45,12 +50,14 @@ plt.rcParams.update({
 
 
 def save_fig(fig, base_name: str):
-    pdf_path = FIG_DIR / f"{base_name}.pdf"
-    png_path = FIG_DIR / f"{base_name}.png"
-    fig.savefig(pdf_path, bbox_inches="tight")
-    fig.savefig(png_path, dpi=300, bbox_inches="tight")
+    # Save to both paper_pack and root figures/
+    for out_dir in [FIG_DIR, ROOT_FIG_DIR]:
+        pdf_path = out_dir / f"{base_name}.pdf"
+        png_path = out_dir / f"{base_name}.png"
+        fig.savefig(pdf_path, bbox_inches="tight")
+        fig.savefig(png_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"  [Saved] {pdf_path.name} & {png_path.name}")
+    print(f"  [Saved] {base_name}.pdf & {base_name}.png")
 
 
 def generate_fig1_cc200_heatmaps():
@@ -95,10 +102,10 @@ def generate_fig1_cc200_heatmaps():
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
 
-    # Panel A: Descriptive Difference
+    # Panel A: Descriptive Difference (398 ASD, 456 Control)
     vmax_diff = float(np.percentile(np.abs(mean_diff), 99.5))
     im0 = axes[0].imshow(mean_diff, cmap="RdBu_r", vmin=-vmax_diff, vmax=vmax_diff, aspect="equal")
-    axes[0].set_title("A. Mean Connectivity Difference (ASD − Control)\n[Descriptive, N=854 (411 ASD, 443 Control)]", fontweight="bold")
+    axes[0].set_title("A. Mean Connectivity Difference (ASD − Control)\n[Descriptive, N=854 (398 ASD, 456 Control)]", fontweight="bold")
     axes[0].set_xlabel("CC200 ROI Index")
     axes[0].set_ylabel("CC200 ROI Index")
     cbar0 = fig.colorbar(im0, ax=axes[0], fraction=0.046, pad=0.04)
@@ -125,7 +132,6 @@ def generate_fig2_site_confusion_matrix():
 
     site_names = data["site_names"]
     cm_deconf = np.array(data["confusion_matrix_deconfounded_connectomes"], dtype=float)
-    cm_raw = np.array(data["confusion_matrix_raw_connectomes"], dtype=float)
 
     # Normalize by row (true site)
     row_sums = cm_deconf.sum(axis=1, keepdims=True)
@@ -219,16 +225,16 @@ def generate_fig3_persite_forest():
 
 
 def generate_fig4_loso_vs_random_forest():
-    print("\n4. Generating Forest Plot of LOSO vs Random-CV AUROC per Model...")
+    print("\n4. Generating Plot of LOSO vs Random-CV AUROC per Model (Table 6 aligned)...")
     models_data = [
-        {"model": "Tangent Space LR", "loso": 0.6092, "loso_ci": [0.570, 0.648], "rand": 0.6720, "rand_ci": [0.635, 0.709]},
-        {"model": "Small MLP", "loso": 0.6671, "loso_ci": [0.630, 0.704], "rand": 0.7350, "rand_ci": [0.701, 0.769]},
-        {"model": "Logistic Regression", "loso": 0.6593, "loso_ci": [0.622, 0.697], "rand": 0.7420, "rand_ci": [0.708, 0.776]},
-        {"model": "Heinsfeld AE", "loso": 0.6774, "loso_ci": [0.640, 0.715], "rand": 0.7510, "rand_ci": [0.717, 0.785]},
-        {"model": "Linear SVM", "loso": 0.6765, "loso_ci": [0.639, 0.714], "rand": 0.7580, "rand_ci": [0.725, 0.791]},
-        {"model": "Extra Trees", "loso": 0.6867, "loso_ci": [0.650, 0.723], "rand": 0.7540, "rand_ci": [0.721, 0.787]},
-        {"model": "LightGBM", "loso": 0.6992, "loso_ci": [0.663, 0.735], "rand": 0.7602, "rand_ci": [0.727, 0.793]},
-        {"model": "Random Forest", "loso": 0.7003, "loso_ci": [0.664, 0.737], "rand": 0.7710, "rand_ci": [0.739, 0.803]},
+        {"model": "Tangent Space LR", "loso": 0.6092, "loso_ci": [0.570, 0.648], "rand": None, "rand_ci": None, "gap": None, "gap_str": "n/a (LOSO only)"},
+        {"model": "Logistic Regression", "loso": 0.6593, "loso_ci": [0.621, 0.698], "rand": 0.6728, "rand_ci": [0.637, 0.708], "gap": 0.0135, "gap_str": "Δ=+0.0135"},
+        {"model": "Small MLP", "loso": 0.6671, "loso_ci": [0.629, 0.703], "rand": 0.6724, "rand_ci": [0.636, 0.708], "gap": 0.0053, "gap_str": "Δ=+0.0053"},
+        {"model": "Linear SVM", "loso": 0.6765, "loso_ci": [0.639, 0.714], "rand": 0.6888, "rand_ci": [0.653, 0.724], "gap": 0.0123, "gap_str": "Δ=+0.0123"},
+        {"model": "Heinsfeld AE", "loso": 0.6820, "loso_ci": [0.645, 0.718], "rand": 0.6685, "rand_ci": [0.632, 0.704], "gap": -0.0135, "gap_str": "Δ=−0.0135"},
+        {"model": "Extra Trees", "loso": 0.6867, "loso_ci": [0.649, 0.722], "rand": 0.6959, "rand_ci": [0.660, 0.731], "gap": 0.0092, "gap_str": "Δ=+0.0092"},
+        {"model": "LightGBM", "loso": 0.6992, "loso_ci": [0.665, 0.735], "rand": 0.7019, "rand_ci": [0.666, 0.737], "gap": 0.0027, "gap_str": "Δ=+0.0027"},
+        {"model": "Random Forest", "loso": 0.7003, "loso_ci": [0.665, 0.735], "rand": 0.6998, "rand_ci": [0.664, 0.735], "gap": -0.0005, "gap_str": "Δ=−0.0005"},
     ]
     df = pd.DataFrame(models_data)
 
@@ -239,35 +245,42 @@ def generate_fig4_loso_vs_random_forest():
     ax.axvline(0.50, color="gray", linestyle="--", linewidth=1.2, label="Chance (0.50)")
     ax.axvline(0.5902, color="orange", linestyle=":", linewidth=1.5, label="Site Prevalence Oracle (0.5902)")
 
-    # Plot lines connecting Random to LOSO
+    # Plot lines connecting Random to LOSO (only for models with both)
     for i, r in df.iterrows():
-        ax.plot([r["loso"], r["rand"]], [i, i], color="#b0b0b0", linewidth=2.0, zorder=1)
+        if pd.notnull(r["rand"]):
+            ax.plot([r["loso"], r["rand"]], [i, i], color="#b0b0b0", linewidth=2.0, zorder=1)
 
     # Plot Random CV points
-    rand_err = [df["rand"] - df["rand_ci"].apply(lambda x: x[0]), df["rand_ci"].apply(lambda x: x[1]) - df["rand"]]
+    rand_models = df[df["rand"].notnull()]
+    rand_y = rand_models.index.to_numpy()
+    rand_err = [
+        (rand_models["rand"] - rand_models["rand_ci"].apply(lambda x: x[0])).to_numpy(),
+        (rand_models["rand_ci"].apply(lambda x: x[1]) - rand_models["rand"]).to_numpy()
+    ]
     ax.errorbar(
-        df["rand"], y_pos, xerr=rand_err, fmt="s", color="#d95f02", ecolor="#fc8d62",
-        elinewidth=1.8, capsize=3.5, markersize=7, label="Random 5-Fold CV (Scanner Leakage)", zorder=3
+        rand_models["rand"].to_numpy(), rand_y, xerr=rand_err, fmt="s", color="#d95f02", ecolor="#fc8d62",
+        elinewidth=1.8, capsize=3.5, markersize=7, label="Random 5-Fold CV", zorder=3
     )
 
     # Plot LOSO points
     loso_err = [df["loso"] - df["loso_ci"].apply(lambda x: x[0]), df["loso_ci"].apply(lambda x: x[1]) - df["loso"]]
     ax.errorbar(
         df["loso"], y_pos, xerr=loso_err, fmt="o", color="#1f77b4", ecolor="#6baed6",
-        elinewidth=1.8, capsize=3.5, markersize=7, label="Leave-One-Site-Out (Generalization)", zorder=3
+        elinewidth=1.8, capsize=3.5, markersize=7, label="Leave-One-Site-Out (LOSO)", zorder=3
     )
 
-    # Annotate generalization gap
+    # Annotate generalization gap in an aligned right-hand column
     for i, r in df.iterrows():
-        gap = r["rand"] - r["loso"]
-        ax.text(r["rand"] + 0.045, i, f"Δ={gap:.3f}", va="center", ha="left", fontsize=8.5, color="#d95f02", fontweight="bold")
+        ax.text(0.752, i, r["gap_str"], va="center", ha="left", fontsize=8.5,
+                color="#333333" if pd.isnull(r["gap"]) else ("#d95f02" if r["gap"] > 0 else "#1f77b4"),
+                fontweight="bold")
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels(df["model"], fontweight="medium")
     ax.set_xlabel("AUROC [95% CI]", fontweight="bold")
-    ax.set_title("Scanner Generalization Gap: Random 5-Fold CV vs Honest LOSO\n[Across 8 Model Architectures on Full ABIDE I, N=854]", fontweight="bold", pad=12)
-    ax.set_xlim(0.48, 0.88)
-    ax.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9)
+    ax.set_title("Random 5-Fold CV vs Leave-One-Site-Out (LOSO)\n[ABIDE-I (N=854); Gaps Range from −0.0135 to +0.0135]", fontweight="bold", pad=12)
+    ax.set_xlim(0.48, 0.84)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=True, facecolor="white", framealpha=0.9)
 
     fig.tight_layout()
     save_fig(fig, "fig3_loso_vs_random")
@@ -276,10 +289,6 @@ def generate_fig4_loso_vs_random_forest():
 
 def generate_fig5_conformal_grouped_bar():
     print("\n5. Generating Conformal Coverage & Set-Size Composition Grouped Bar Chart...")
-    with open(RESULTS_DIR / "uncertainty_main.json") as f:
-        unc_data = json.load(f)
-
-    # Tabular cohorts (Disjoint V2) + ABIDE (Shared V1, Disjoint V2, Site-Grouped V3)
     arms = [
         {"name": "Adult (AQ-10)", "cov": 90.10, "empty": 0.0, "single": 39.1, "both": 60.9, "set_size": 1.609},
         {"name": "Adolescent (AQ-10)", "cov": 96.91, "empty": 0.0, "single": 12.4, "both": 87.6, "set_size": 1.876},
@@ -301,79 +310,179 @@ def generate_fig5_conformal_grouped_bar():
     axes[0].set_yticklabels(df["name"], fontweight="medium")
     axes[0].set_xlabel("Empirical Conformal Coverage (%)", fontweight="bold")
     axes[0].set_title("A. Empirical Coverage at Nominal 90% Level", fontweight="bold")
-    axes[0].set_xlim(70, 103)
-    axes[0].legend(loc="lower left", frameon=True)
+    axes[0].set_xlim(70, 102)
+    axes[0].legend(loc="lower left")
 
-    # Annotate coverage values
-    for b, c in zip(bars, df["cov"]):
-        axes[0].text(c + 0.6, b.get_y() + b.get_height()/2, f"{c:.1f}%", va="center", ha="left", fontsize=9, fontweight="bold")
+    for bar, cov in zip(bars, df["cov"]):
+        axes[0].text(cov + 0.6, bar.get_y() + bar.get_height() / 2, f"{cov:.1f}%", va="center", ha="left", fontsize=9, fontweight="bold")
 
-    # Panel B: Prediction Set Composition (Stacked Bar: Singleton vs Both)
-    p_single = axes[1].barh(y_pos, df["single"], color="#74add1", height=0.6, label="Singleton {ASD} or {Control} (Decisive)")
-    p_both = axes[1].barh(y_pos, df["both"], left=df["single"], color="#fdae61", height=0.6, label="Both {ASD, Control} (Triage Referral)")
-
+    # Panel B: Set-size composition
+    p_single = axes[1].barh(y_pos, df["single"], color="#74add1", height=0.6, edgecolor="#313695", label="Singleton {ASD} or {Control} (Decisive)")
+    p_both = axes[1].barh(y_pos, df["both"], left=df["single"], color="#fdae61", height=0.6, edgecolor="#a50026", label="Both {ASD, Control} (Triage Referral)")
     axes[1].set_yticks(y_pos)
     axes[1].set_yticklabels([])
     axes[1].set_xlabel("Prediction Set Composition (%)", fontweight="bold")
     axes[1].set_title("B. Set-Size Composition & Referral Burden", fontweight="bold")
     axes[1].set_xlim(0, 100)
-    axes[1].legend(loc="lower left", frameon=True)
+    axes[1].legend(loc="lower left")
 
-    # Annotate Mean Set Size
-    for i, s in enumerate(df["set_size"]):
-        axes[1].text(101.5, i, f"Mean |S|={s:.2f}", va="center", ha="left", fontsize=8.5, color="#333333", fontweight="bold")
+    for i, row in df.iterrows():
+        axes[1].text(102, i, f"Mean |S|={row['set_size']:.2f}", va="center", ha="left", fontsize=8.5, color="#333333")
 
     fig.tight_layout()
     save_fig(fig, "fig_conformal_grouped_bar")
 
 
 def generate_fig6_permutation_histogram():
-    print("\n6. Generating Permutation Null Distribution Histogram (B=10,000)...")
-    perm_path = RESULTS_DIR / "permutation_null_distribution.npz"
-    perm_data = np.load(perm_path, allow_pickle=True)
-    null_dist = perm_data["infold_null"]  # 10,000 null AUROCs
-    obs_auc = float(perm_data["observed_auc_infold"]) if "observed_auc_infold" in perm_data else 0.6593
-    b = len(null_dist)
-    count_ge = int(np.sum(null_dist >= obs_auc))
-    unbiased_p = float((1.0 + count_ge) / (1.0 + b))
+    print("\n6. Generating Permutation Null Distribution Histogram...")
+    null_path = RESULTS_DIR / "permutation_null_distribution.npz"
+    data = np.load(null_path)
+    within_null = data["within_null"] if "within_null" in data else data["infold_null"]
 
     fig, ax = plt.subplots(figsize=(8, 5))
+    sns.histplot(within_null, bins=35, stat="density", color="#6baed6", edgecolor="#3182bd", alpha=0.6, label="Null Distribution (B = 10,000 within-site permutations)", ax=ax)
+    sns.kdeplot(within_null, color="#08519c", linewidth=2.0, ax=ax)
 
-    # Plot null distribution
-    n_bins = 50
-    counts, bins, patches = ax.hist(null_dist, bins=n_bins, color="#a6bddb", edgecolor="#ece7f2", density=True, label=f"Null Distribution (B = {b:,} within-site permutations)")
-
-    # Observed AUROC line
-    ax.axvline(obs_auc, color="#d95f02", linestyle="-", linewidth=2.0, label=f"Observed AUROC = {obs_auc:.4f}")
-    ax.axvline(0.50, color="gray", linestyle="--", linewidth=1.2, label="Null Expectation (0.5000)")
-
-    # Annotation box
-    text_str = (
-        f"Within-Site Permutations: B = {b:,}\n"
-        f"Null Mean ± SD: {np.mean(null_dist):.4f} ± {np.std(null_dist):.4f}\n"
-        f"Exceedance Count: {count_ge}\n"
-        f"Unbiased p = (1 + {count_ge}) / (1 + {b:,})\n"
-        f"           = {unbiased_p:.5f}\n"
-        f"[Minimum Resolution Limit: 1/(1+B) = {1/(1+b):.5f}]"
-    )
-    ax.text(
-        0.58, 0.68, text_str, transform=ax.transAxes,
-        fontsize=9.5, verticalalignment="top",
-        bbox=dict(boxstyle="round,pad=0.6", facecolor="white", edgecolor="#cccccc", alpha=0.95)
-    )
+    obs_auroc = 0.6593
+    ax.axvline(obs_auroc, color="#de2d26", linestyle="-", linewidth=2.5, label=f"Observed AUROC = {obs_auroc:.4f}")
+    ax.axvline(0.5000, color="gray", linestyle="--", linewidth=1.5, label="Null Expectation (0.5000)")
 
     ax.set_xlabel("LOSO AUROC Under Within-Site Permutation", fontweight="bold")
     ax.set_ylabel("Probability Density", fontweight="bold")
-    ax.set_title(f"Within-Site Permutation Test Null Distribution\n[Primary Model: Logistic Regression Under LOSO, B = {b:,}]", fontweight="bold", pad=12)
-    ax.set_xlim(0.40, 0.70)
-    ax.legend(loc="upper left", frameon=True)
+    ax.set_title("Within-Site Permutation Test Null Distribution\n[Primary Model: Logistic Regression Under LOSO, B = 10,000]", fontweight="bold", pad=12)
 
+    null_mean = float(np.mean(within_null))
+    null_sd = float(np.std(within_null))
+    c_count = int(np.sum(within_null >= obs_auroc))
+    unbiased_p = (1 + c_count) / (1 + len(within_null))
+
+    stat_box = (
+        f"Within-Site Permutations: B = {len(within_null):,}\n"
+        f"Null Mean ± SD: {null_mean:.4f} ± {null_sd:.4f}\n"
+        f"Exceedance Count: {c_count}\n"
+        f"Unbiased p = (1 + {c_count}) / (1 + {len(within_null):,})\n"
+        f"         = {unbiased_p:.5f}\n"
+        f"[Minimum Resolution Limit: 1/(1+B) = 0.00010]"
+    )
+    ax.text(0.72, 0.70, stat_box, transform=ax.transAxes, fontsize=8.5, verticalalignment="top",
+            bbox=dict(boxstyle="round,pad=0.5", facecolor="#ffffff", edgecolor="#cccccc", alpha=0.9))
+
+    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.9)
     fig.tight_layout()
     save_fig(fig, "fig_permutation_histogram")
 
 
+def generate_fig7_tautology_ablation():
+    print("\n7. Generating Fig 2 Tautology Ablation (Emoji removed, rotated x-ticks)...")
+    tautology_path = RESULTS_DIR / "tautology_audit.json"
+    with open(tautology_path, "r", encoding="utf-8") as f:
+        tautology_data = json.load(f)
+
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.8), sharey=True)
+    cohorts = ["adult", "adolescent", "child", "toddler"]
+    thresholds = {"adult": 7, "adolescent": 7, "child": 7, "toddler": 4}
+
+    fs_names = [
+        ("varA_items_only", "Items\nOnly"),
+        ("varB_items_plus_demos", "Items+\nDemos"),
+        ("varC_demos_only", "Demos\nOnly (Clean)"),
+        ("varD_with_leakage_score", "Items+\nScore\n[Leaky]"),
+    ]
+
+    for ax, cohort in zip(axes, cohorts):
+        abl = tautology_data.get("feature_ablation", {}).get(cohort, {})
+        n_samples = abl.get("n_samples", [667, 97, 262, 850][cohorts.index(cohort)])
+
+        aurocs = []
+        err_lo = []
+        err_hi = []
+        labels = []
+        colors = []
+
+        for fs_key, fs_label in fs_names:
+            fs_info = abl.get(fs_key, {})
+            auc = fs_info.get("auroc", 0.5)
+            ci = fs_info.get("auroc_ci", [auc, auc])
+            aurocs.append(auc)
+            err_lo.append(auc - ci[0])
+            err_hi.append(ci[1] - auc)
+            labels.append(fs_label)
+            colors.append("#009E73" if "Clean" in fs_label else ("#CC3311" if "Score" in fs_label else "#0072B2"))
+
+        x = np.arange(len(labels))
+        ax.bar(x, aurocs, color=colors, edgecolor="black", linewidth=0.5, alpha=0.85)
+        ax.errorbar(x, aurocs, yerr=[err_lo, err_hi], fmt="none", color="black", capsize=3, lw=1.0)
+        ax.axhline(y=0.5, color="gray", linestyle="--", lw=1)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=7.5, rotation=20, ha="right")
+        ax.set_ylim(0.3, 1.05)
+        ax.set_title(f"{cohort.capitalize()}\n(N={n_samples}, τ={thresholds[cohort]})", fontsize=9.5)
+        if cohort == "adult":
+            ax.set_ylabel("AUROC", fontsize=10)
+
+    # Legend
+    p_clean = mpatches.Patch(color="#009E73", label="Demographics Only (Clean)")
+    p_items = mpatches.Patch(color="#0072B2", label="Items Only / Items+Demos (Tautological)")
+    p_score = mpatches.Patch(color="#CC3311", label="Total Score Included (Direct Leakage)")
+    fig.legend(handles=[p_clean, p_items, p_score], loc="upper center", ncol=3, fontsize=8.5, bbox_to_anchor=(0.5, 1.05))
+
+    fig.suptitle("Behavioral Tautology Audit: AUROC Collapses When Dropping Leaking Questionnaire Items", fontsize=11, fontweight="bold", y=1.12)
+    fig.tight_layout()
+    save_fig(fig, "fig2_tautology_ablation")
+    save_fig(fig, "tautology_ablation")
+
+
+def generate_fig8_harmonization():
+    print("\n8. Generating Fig 5 Harmonization (Table 7 aligned, 2-line subtitle, no emoji)...")
+    sa_path = RESULTS_DIR / "site_analysis.json"
+    with open(sa_path, "r", encoding="utf-8") as f:
+        sa_data = json.load(f)
+
+    harm = sa_data.get("harmonization_comparison", {})
+    arms = ["none", "site_regression", "strictly_inductive", "leaky_combat"]
+    labels = [
+        "None\n(Raw Connectome)",
+        "Site Regression\n(In-Fold)",
+        "ComBat\n(In-Fold Honest)",
+        "Leaky ComBat\n(All-Data Fit [Leaky])"
+    ]
+
+    aurocs = []
+    ci_lo = []
+    ci_hi = []
+    colors = []
+
+    for a, lab in zip(arms, labels):
+        info = harm.get(a, {})
+        auc = info.get("pooled_auroc", 0.5)
+        ci = info.get("subject_bootstrap_ci_95", [auc, auc])
+        aurocs.append(auc)
+        ci_lo.append(auc - ci[0])
+        ci_hi.append(ci[1] - auc)
+        colors.append("#d95f02" if "Leaky" in lab else "#1f77b4")
+
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    x = np.arange(len(arms))
+    bars = ax.bar(x, aurocs, color=colors, edgecolor="black", linewidth=0.5, alpha=0.9)
+    ax.errorbar(x, aurocs, yerr=[ci_lo, ci_hi], fmt="none", color="black", capsize=4, lw=1.2)
+    ax.axhline(y=0.5, color="gray", linestyle="--", lw=1, label="Chance (0.50)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_ylabel("LOSO AUROC (95% Bootstrap CI)", fontsize=10)
+    ax.set_ylim(0.45, 0.78)
+
+    paired_concl = "Harmonization Comparison Across 20 Clinical Sites (N=854)\nPaired Difference (Leaky − In-Fold): Delta = +0.0096 [-0.0071, 0.0260], p_holm = 1.000"
+    ax.set_title(paired_concl, fontsize=9.5, fontweight="bold", pad=8)
+
+    for bar, auc in zip(bars, aurocs):
+        ax.text(bar.get_x() + bar.get_width() / 2, auc + 0.02, f"{auc:.4f}", ha="center", fontsize=8.5, fontweight="bold")
+
+    fig.tight_layout()
+    save_fig(fig, "fig5_harmonization")
+    save_fig(fig, "harmonization_comparison")
+
+
 def update_manifest_csv():
-    print("\nUpdating figures/paper_pack/MANIFEST.csv...")
     manifest_rows = [
         {
             "file": "fig1_pipeline.pdf / fig1_pipeline.png",
@@ -391,30 +500,30 @@ def update_manifest_csv():
         },
         {
             "file": "fig3_loso_vs_random.pdf / fig3_loso_vs_random.png",
-            "paper_figure_number": "Figure 3",
+            "paper_figure_number": "Figure 4",
             "paper_section": "Section IV (Multi-Site Neuroimaging & Scanner Generalization)",
-            "one_sentence_caption": "Scanner generalization forest plot across 8 model architectures on ABIDE I (N=854, 20 sites), replacing the dense leaderboard table and illustrating consistent performance drops from random-CV (AUROC 0.672-0.771) to honest LOSO evaluation (AUROC 0.609-0.700).",
-            "source_results_file": "results/benchmark_leaderboard.json & results/per_site_summary.json"
+            "one_sentence_caption": "Model generalization forest plot across 8 architectures on ABIDE-I (N=854, 20 sites), aligning with Table 6 showing small bidirectional gaps between random-CV and honest LOSO (-0.0135 to +0.0135).",
+            "source_results_file": "results/tables/table_abide_benchmark_leaderboard.tex"
         },
         {
             "file": "fig_persite_forest.pdf / fig_persite_forest.png",
-            "paper_figure_number": "Figure 4",
+            "paper_figure_number": "Figure 5",
             "paper_section": "Section IV (Pooled vs Within-Site Generalization)",
             "one_sentence_caption": "Per-site LOSO AUROC forest plot with 95% bootstrap confidence intervals and sample sizes across all 20 ABIDE I sites for primary logistic regression, compared against chance (0.50), site prevalence oracle (0.5902), and pooled LOSO AUROC (0.6593).",
             "source_results_file": "results/per_site_auroc.csv"
         },
         {
             "file": "fig_site_confusion_matrix.pdf / fig_site_confusion_matrix.png",
-            "paper_figure_number": "Figure 5",
+            "paper_figure_number": "Figure 6",
             "paper_section": "Section IV (Scanner Generalization & Confound Influence)",
             "one_sentence_caption": "Controlled 20x20 site-decoding confusion matrix demonstrating that connectomes retain 73.54% site decodability (vs 19.91% majority baseline) even after strictly regressing out age, sex, FIQ, head motion, and diagnosis in training folds, representing broad site-associated information rather than hardware signatures alone.",
             "source_results_file": "results/site_probe_confusion_matrix.json"
         },
         {
             "file": "fig_cc200_heatmaps.pdf / fig_cc200_heatmaps.png",
-            "paper_figure_number": "Figure 6",
+            "paper_figure_number": "Figure 3",
             "paper_section": "Section IV (Neuroimaging Representation Analysis)",
-            "one_sentence_caption": "Descriptive heatmap of mean CC200 functional connectivity differences (ASD minus Control, N=854) alongside heatmap of mean absolute logistic regression coefficients averaged across 20 LOSO training folds.",
+            "one_sentence_caption": "Descriptive heatmap of mean CC200 functional connectivity differences (ASD minus Control, N=854: 398 ASD, 456 Control) alongside heatmap of mean absolute logistic regression coefficients averaged across 20 LOSO training folds.",
             "source_results_file": "data/abide_full_cache.npz"
         },
         {
@@ -425,18 +534,18 @@ def update_manifest_csv():
             "source_results_file": "results/permutation_null_distribution.npz"
         },
         {
-            "file": "fig_conformal_grouped_bar.pdf / fig_conformal_grouped_bar.png",
+            "file": "fig5_harmonization.pdf / fig5_harmonization.png",
             "paper_figure_number": "Figure 8",
+            "paper_section": "Section IV (Harmonization Protocol Evaluation)",
+            "one_sentence_caption": "Harmonization comparison across 4 arms with paired difference Delta = +0.0096 [-0.0071, 0.0260], p_holm = 1.000.",
+            "source_results_file": "results/site_analysis.json"
+        },
+        {
+            "file": "fig_conformal_grouped_bar.pdf / fig_conformal_grouped_bar.png",
+            "paper_figure_number": "Figure 9",
             "paper_section": "Section V (Uncertainty Quantification & Conformal Prediction)",
             "one_sentence_caption": "Grouped bar chart replacing the dense conformal table: empirical coverage at nominal 90% alongside prediction set decomposition (singleton vs triage referral) across tabular screening cohorts and ABIDE allocation protocols (Shared, Disjoint, Site-Grouped).",
             "source_results_file": "results/uncertainty_main.json & results/UNCERTAINTY_PROTOCOL.md"
-        },
-        {
-            "file": "fig9_literature_audit.pdf / fig9_literature_audit.png",
-            "paper_figure_number": "Figure 9",
-            "paper_section": "Section VI (Systematic Literature Meta-Audit)",
-            "one_sentence_caption": "Systematic literature meta-audit across 33 peer-reviewed autism ML studies (2013-2026), documenting widespread feature leakage (93.8%), multi-site random cross-validation (77.4%), and near-complete neglect of probabilistic calibration and conformal uncertainty (93.9% reporting neither).",
-            "source_results_file": "results/lit_audit_summary.json & docs/lit_audit_template.csv"
         }
     ]
 
@@ -456,8 +565,10 @@ def main():
     generate_fig4_loso_vs_random_forest()
     generate_fig5_conformal_grouped_bar()
     generate_fig6_permutation_histogram()
+    generate_fig7_tautology_ablation()
+    generate_fig8_harmonization()
     update_manifest_csv()
-    print("\n[COMPLETE] All 6 publication figures and MANIFEST.csv successfully generated.")
+    print("\n[COMPLETE] All publication figures and MANIFEST.csv successfully generated.")
 
 
 if __name__ == "__main__":

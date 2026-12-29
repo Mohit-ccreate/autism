@@ -1,0 +1,89 @@
+READY-TO-PASTE PORTAL SUBMISSION FIELDS — IAES IJ-AI
+
+================================================================================
+1. TITLE
+================================================================================
+Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening
+
+================================================================================
+2. ABSTRACT (194 words)
+================================================================================
+Machine learning for autism screening is often reported with near-perfect accuracy, yet evaluation flaws may inflate performance. This study audited four public questionnaire cohorts (1,876 unique records after duplicate removal) and 854 participants from the first Autism Brain Imaging Data Exchange resting-state functional magnetic resonance imaging release, spanning 20 site labels from 17 centers. Questionnaire labels equaled thresholded item sums in every record, so accuracy of 91.13% to 99.78% was circular; demographics alone gave an area under the receiver operating characteristic curve of 0.447 to 0.580. Under leave-one-site-out validation, eight model families reached areas of 0.609 to 0.700, and random forest differed significantly from logistic regression after multiplicity correction. Batch-effect harmonization produced no statistically significant gain, whereas connectomes identified the scanner site with 64.87% to 75.76% accuracy against a 19.91% base rate. Platt scaling reduced expected calibration error from 0.2142 to 0.0550. Standard conformal prediction under-covered held-out sites (87.00% against a 90% target) and gave minority classes only 62.86% and 72.41% coverage in two questionnaire cohorts; class-conditional Mondrian calibration raised those questionnaire minority coverages above 90.8%, while neuroimaging Mondrian reached 88.44% to 88.82%. Decision curve analysis showed negligible net benefit at 2% community prevalence.
+
+================================================================================
+3. KEYWORDS (7 terms)
+================================================================================
+Neurodevelopmental disorder; Machine learning reproducibility; Circular labeling; Multi-site functional neuroimaging; Uncertainty quantification; Decision curve analysis; Brain connectivity
+
+================================================================================
+4. CORRESPONDING AUTHOR
+================================================================================
+Name: Mohit Agrawal
+Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+Email: mohit.agrawal24@vit.edu
+
+================================================================================
+5. FULL AUTHOR LIST (ORDERED 1–6)
+================================================================================
+1. Ratna Patil
+   Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+   Email: ratna.patil@vit.edu
+
+2. Mohit Agrawal (Corresponding Author)
+   Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+   Email: mohit.agrawal24@vit.edu
+
+3. Tanay Agrawal
+   Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+   Email: tanay.agrawal24@vit.edu
+
+4. Yogita Sinkar
+   Affiliation: Department of Artificial Intelligence & Data Science, Vidya Pratikshan Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India
+   Email: yogita.sinkar@vpkbiet.org
+
+5. Shreyash Bhandare
+   Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+   Email: shreyash.bhandare24@vit.edu
+
+6. Vibhav Bagade
+   Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+   Email: vibhav.bagade24@vit.edu
+
+================================================================================
+6. FUNDING STATEMENT
+================================================================================
+No external grants or institutional funds supported this work.
+
+================================================================================
+7. CONFLICT OF INTEREST STATEMENT
+================================================================================
+The authors declare no conflicts of interest.
+
+================================================================================
+8. DATA AVAILABILITY STATEMENT
+================================================================================
+Public screening tables reside under UCI DOIs https://doi.org/10.24432/C5F019, https://doi.org/10.24432/C5V89T, and https://doi.org/10.24432/C5659W and Kaggle https://www.kaggle.com/datasets/fabdelja/autism-screening-for-toddlers; neuroimaging derivatives come from PCP [37] (doi: 10.3389/conf.fninf.2013.09.00041). Scripts and metric logs are hosted at https://github.com/Mohit-ccreate/autism (branch main, tag v1.0-ijai).
+
+================================================================================
+9. RECOMMENDED REVIEWERS (3)
+================================================================================
+Reviewer 1:
+  Name: Dr. Dustin Scheinost, Ph.D.
+  Affiliation: Yale School of Medicine & Yale Child Study Center, New Haven, CT, USA
+  Email: dustin.scheinost@yale.edu
+  Expertise: Connectome-based predictive modeling, neuroimaging data leakage, and reproducible multi-site biomarker validation
+  Source URL: https://medicine.yale.edu/profile/dustin-scheinost/
+
+Reviewer 2:
+  Name: Prof. Stefano Diciotti, Ph.D.
+  Affiliation: University of Bologna, Bologna, Italy
+  Email: stefano.diciotti@unibo.it
+  Expertise: Multi-center MRI harmonization, ComBat batch-effect confounding, and cross-site neuroimaging generalization
+  Source URL: https://www.nature.com/articles/s41597-023-02421-7
+
+Reviewer 3:
+  Name: Prof. Stephen Bates, Ph.D.
+  Affiliation: Massachusetts Institute of Technology (MIT), Cambridge, MA, USA
+  Email: s_bates@mit.edu
+  Expertise: Distribution-free conformal prediction, uncertainty quantification, and selective inference under distribution shift
+  Source URL: https://www.eecs.mit.edu/people/stephen-bates/

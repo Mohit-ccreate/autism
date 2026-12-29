@@ -1,0 +1,376 @@
+% Revised manuscript in the Web of Conferences (webofc) template.
+% Needs in the same folder: webofc.cls, woc.bst, doiEDPS.sty, cuted.sty, references.bib, figures/*.pdf
+\documentclass[twocolumn]{webofc}
+
+\usepackage[varg]{txfonts}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\hypersetup{colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue}
+
+% Insert figures/<name>.pdf if present, otherwise a placeholder box.
+\newcommand{\paperfig}[3]{% {file}{width fraction of column}{caption}
+  \begin{figure}[t]
+    \centering
+    \IfFileExists{figures/#1.pdf}{\includegraphics[width=#2\columnwidth,clip]{figures/#1.pdf}}%
+    {\fbox{\parbox{0.85\columnwidth}{\centering\vspace{0.8cm}Missing: \detokenize{figures/#1.pdf}\vspace{0.8cm}}}}
+    \caption{#3}
+    \label{fig:#1}
+  \end{figure}}
+
+\begin{document}
+
+\title{A methodological audit and reproducible benchmark of machine learning in autism screening: behavioral tautologies, scanner confounding, and uncertainty-aware decision support}
+
+\author{\firstname{Ratna} \lastname{Patil}\inst{1}\fnsep\thanks{\email{ratna.patil@vit.edu}} \and
+        \firstname{Mohit} \lastname{Agrawal}\inst{1}\fnsep\thanks{\email{mohit.agrawal24@vit.edu}} \and
+        \firstname{Tanay} \lastname{Agrawal}\inst{1}\fnsep\thanks{\email{tanay.agrawal24@vit.edu}} \and
+        \firstname{Ayush} \lastname{Bagde}\inst{1}\fnsep\thanks{\email{ayush.bagde24@vit.edu}} \and
+        \firstname{Shreyash} \lastname{Bhandare}\inst{1}\fnsep\thanks{\email{shreyash.bhandare24@vit.edu}} \and
+        \firstname{Vibhav} \lastname{Bagade}\inst{1}\fnsep\thanks{\email{vibhav.bagade24@vit.edu}}
+}
+
+\institute{Department of Artificial Intelligence \& Data Science, Vishwakarma Institute of Technology, Pune, India}
+
+\abstract{Machine learning for autism screening reports high accuracy, yet the evaluation choices behind it are seldom audited. We present a leakage-focused audit protocol and reproducible benchmark, applied to four public questionnaire cohorts ($N=1{,}876$ after removing identical records) and the full ABIDE-I cohort ($N=854$, 20 site identifiers). Questionnaire labels are perfectly concordant with an item-sum threshold (at least 7 for AQ-10, 4 for Q-CHAT-10), and demographics-only AUROC is 0.447--0.580. Connectomes decode the site with 73.54\% accuracy after adjusting for age, sex, IQ, motion, and diagnosis (19.91\% majority-site rate), yet we found no consistent gap between random cross-validation and leave-one-site-out (LOSO) evaluation (AUROC differences $-0.0135$ to $+0.0135$ across eight models; LOSO AUROC 0.61--0.70). A site-prevalence-only score reaches AUROC 0.590, so within-site results are also reported. ComBat fitted on all data showed no detectable change ($\Delta$AUROC $=+0.0096$, 95\% CI $[-0.0071,0.0260]$). Conformal sets covered 87.0\% (shared calibration) versus 89.6\% (disjoint calibration) at a nominal 90\% under LOSO, with large prediction sets. We release code, tests, and a checklist; this is a research prototype, not a diagnostic tool.}
+
+\maketitle
+
+%============================================================
+\section{Introduction}
+\label{sec:intro}
+Autism Spectrum Disorder (ASD) is a neurodevelopmental condition characterized by persistent differences in social communication, sensory processing, and restricted, repetitive behavior. The CDC Autism and Developmental Disabilities Monitoring Network estimates prevalence at 1 in 31 (3.2\%) among 8-year-old children in the United States for surveillance year 2022 \cite{shaw2025}. Early intervention improves adaptive functioning, but the interval between parental concern and specialist confirmation often spans years, partly because few clinicians can administer comprehensive evaluations such as the ADOS-2.
+
+\emph{Why this matters in practice.} Screening questionnaires are used in pediatric primary care, telehealth intake, and parent-facing mobile tools to decide who is referred for a full evaluation. Neuroimaging classifiers are proposed as objective aids to that decision. In both settings a deployed model meets data it has never seen: a new clinic's questionnaire population or a new hospital's scanner. A model whose reported accuracy comes from a labeling rule or from site-specific signal will not carry over, and a referral tool that cannot say ``uncertain'' will mislead on the borderline cases where families most need a specialist.
+
+Two paradigms dominate the literature: classification of brief questionnaires such as the AQ-10 \cite{allison2012} and the Q-CHAT-10, and functional connectivity classifiers trained on resting-state fMRI from multi-center repositories such as ABIDE-I \cite{di2014}. Questionnaire studies often report 98--100\% accuracy \cite{thabtah2018,raj2020}, while neuroimaging studies report roughly 70\% or more \cite{heinsfeld2018,eslami2019,kan2022}. We audit three evaluation choices behind such numbers: (i) whether public questionnaire labels are a deterministic function of the item sum; (ii) whether non-site-aware evaluation inflates neuroimaging performance and how much site-associated information the features carry; and (iii) whether calibrated, abstaining predictions make such models more trustworthy.
+
+\textbf{Contributions.} (1) An audit protocol for questionnaire labels: rule recovery, feature-set ablation, identical-record sensitivity, and a Tautology Index reported with an absolute AUROC drop. (2) A full-cohort ABIDE-I benchmark ($N=854$) of random CV versus LOSO over eight model families, with per-site and within-site analyses, a controlled site probe, and a harmonization comparison that states how unseen sites are handled. (3) A comparison of shared, disjoint, and site-grouped calibration allocations for conformal prediction under site shift. (4) A provisional literature meta-audit, a descriptive comparison with prior reports, and a 14-item checklist, with code at \url{https://github.com/Mohit-ccreate/autism}.
+
+%============================================================
+\section{Related work}
+\label{sec:related}
+The AQ-10 was derived from the 50-item Autism Spectrum Quotient and validated on 1,000 clinic cases and 3,000 controls, with a recommended referral cutoff of $\sum A_i\ge6$ \cite{allison2012}. Tabular classifiers have been evaluated on public UCI and Kaggle datasets, reporting 98.6\% on Adult AQ-10 with random 80/20 splits \cite{raj2020} and 99.7\% with 10-fold cross-validation \cite{thabtah2018}. ABIDE-I aggregates resting-state scans from 17 international sites \cite{di2014}. Studies pooling subjects under random 10-fold CV report 70.0\% with stacked autoencoders \cite{heinsfeld2018}, 70.3\% with ASD-DiagNet \cite{eslami2019}, and 73.2\% with a Brain Network Transformer \cite{kan2022}; leave-center-out evaluation on 871 subjects gave 67.0\% \cite{abraham2017} (Table~\ref{tab:litbench}).
+
+Our work complements rather than outperforms these studies. We do not propose a new classifier; the contribution is a stricter evaluation protocol and an account of what each reported number can support. Our best LOSO accuracy (65.11\%, Table~\ref{tab:bench}) is of the same order as the leave-center-out result of 67.0\% \cite{abraham2017} and below the 70--73\% reported under pooled random CV, but cohorts, atlases, and pipelines differ, so the comparison is descriptive and not like-for-like.
+
+\begin{table}[t]
+\caption{Reported results in the literature.}
+\label{tab:litbench}
+\centering
+\scriptsize
+\begin{tabular}{p{1.9cm}p{1.1cm}p{1.2cm}p{1.2cm}p{0.9cm}}
+\hline
+Study & Data & $N$ & Split & Acc. \\\hline
+Raj \cite{raj2020} & AQ-10 & 704 & Random & 98.6\% \\
+Thabtah \cite{thabtah2018} & AQ-10 & 704 & 10-fold & 99.7\% \\
+Heinsfeld \cite{heinsfeld2018} & ABIDE-I & 1,035 & Random & 70.0\% \\
+Eslami \cite{eslami2019} & ABIDE-I & 1,035 & Random & 70.3\% \\
+Kan \cite{kan2022} & ABIDE-I & 1,009 & 5-fold & 73.2\% \\
+Abraham \cite{abraham2017} & ABIDE-I & 871 & Leave-center & 67.0\% \\\hline
+\end{tabular}
+\end{table}
+
+%============================================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Questionnaire cohorts and identical records}
+We used the UCI Adult ($N=704$, dataset 426), Adolescent ($N=104$, 420), and Child ($N=292$, 419) screening datasets and the Kaggle Q-CHAT-10 toddler dataset ($N=1{,}054$), all released by F. Thabtah, a pool of 2,154 records. None of the files contains participant identifiers (the toddler file has only a serial row index), so duplicate participants cannot be verified. We removed rows identical on $[A_1,\dots,A_{10},\text{Age},\text{Sex},\text{Target}]$ (37 adult, 7 adolescent, 30 child, 204 toddler; 278 in total) and call them \emph{identical records}, which may include distinct individuals with the same answers. Because removal changes cohort composition (Table~\ref{tab:dedup}), the Tautology Index is also reported without removal.
+
+\subsection{Tautology verification}
+\label{sec:taut}
+Let $A_i\in\{0,1\}$ be the response to item $i$ and $S=\sum_{i=1}^{10}A_i$ the item sum. The scoring rule with integer threshold $\tau$ is
+\begin{equation}
+\hat{y}_{\text{rule}}=\mathbb{I}(S\ge\tau).
+\label{eq:rule}
+\end{equation}
+The repository documentation does not state how labels were assigned, so $\tau$ is inferred from a threshold sweep. Perfect concordance shows that Eq.~(\ref{eq:rule}) reproduces every label in the observed records; it does not by itself prove how the labels were generated. We evaluate four feature sets (all features; without total score; without score and items, i.e., demographics and history; and a label-shuffle control) with preprocessing inside folds, using logistic regression, LightGBM, XGBoost, and CatBoost. The Tautology Index (TI) is
+\begin{equation}
+\mathrm{TI}=\frac{\mathrm{AUROC}_{\text{items}}-\mathrm{AUROC}_{\text{clean}}}{\mathrm{AUROC}_{\text{items}}-0.5},
+\label{eq:ti}
+\end{equation}
+where $\mathrm{AUROC}_{\text{items}}$ uses all features and $\mathrm{AUROC}_{\text{clean}}$ uses demographics and history only. TI exceeds 1 when $\mathrm{AUROC}_{\text{clean}}<0.5$ and is unstable when $\mathrm{AUROC}_{\text{items}}$ approaches 0.5. We therefore report raw and clipped values, the absolute drop $\mathrm{AUROC}_{\text{items}}-\mathrm{AUROC}_{\text{clean}}$, and bootstrap intervals. TI is a descriptive index, not a validated psychometric measure.
+
+\subsection{ABIDE-I cohort and connectomes}
+We used the ABIDE-I preprocessed release of the Preprocessed Connectomes Project (CPAC pipeline, band-pass 0.01--0.1~Hz, global signal regression) and the Craddock-200 atlas \cite{craddock2012} with $V=200$ regions. Connectivity entries are
+\begin{equation}
+R_{ij}=\frac{\sum_{t=1}^{T}(s_{i,t}-\bar{s}_i)(s_{j,t}-\bar{s}_j)}{\sqrt{\sum_{t}(s_{i,t}-\bar{s}_i)^2}\sqrt{\sum_{t}(s_{j,t}-\bar{s}_j)^2}},
+\label{eq:pearson}
+\end{equation}
+where $s_{i,t}$ is the BOLD signal of region $i$ at time $t$, $T$ the number of time points, and $\bar{s}_i$ its temporal mean. Upper-triangular entries were Fisher $z$-transformed,
+\begin{equation}
+z_{ij}=\tfrac{1}{2}\ln\!\left(\frac{1+R_{ij}}{1-R_{ij}}\right),
+\label{eq:fisher}
+\end{equation}
+giving $V(V-1)/2=19{,}900$ features. A multithreaded downloader was needed because the sequential one timed out. The quality-checked cohort has $N=854$ (398 ASD, 456 controls; majority-class rate 53.4\%) across 20 site identifiers; a non-quality-filtered cohort has $N=989$. This is fewer than the commonly cited 871 quality-checked subjects, and all results use the $N$ obtained. ABIDE-II validation was not possible because matching preprocessed derivatives were not publicly available (HTTP 404).
+
+\subsection{Evaluation protocols}
+We compare random stratified 5-fold CV (5 seeds) with LOSO. Preprocessing, feature reduction, and harmonization are fit on training data only, with hyperparameters tuned by nested CV. Intervals use subject-level and site-cluster bootstrap. The primary significance test is a within-site label permutation test with $B=10{,}000$ permutations,
+\begin{equation}
+p=\frac{1+c}{1+B},
+\label{eq:perm}
+\end{equation}
+where $c$ counts permuted statistics at least as large as the observed one, so $p\ge1/(1+B)$. Pooled LOSO AUROC ranks subjects across sites using models fitted on different training sets, so we also report per-site AUROC, a site-prevalence-only baseline that scores each subject by its own site's ASD prevalence, and pooled AUROC after $z$-scoring predictions within each held-out site (a diagnostic that uses held-out unlabeled scores and is not deployable). Models were L2 logistic regression, linear SVM, random forest, extra trees, LightGBM, a small MLP, tangent-space logistic regression, and an autoencoder-plus-MLP re-implementation in the style of Heinsfeld \emph{et al.} \cite{heinsfeld2018}, which is our simplified version and not their code.
+
+\subsection{Harmonization and unseen sites}
+\label{sec:harm}
+ComBat \cite{johnson2007} models feature $g$ of subject $j$ at site $i$ as
+\begin{equation}
+y_{ijg}=\alpha_g+X_{ij}\beta_g+\gamma_{ig}+\delta_{ig}\epsilon_{ijg},
+\label{eq:combat}
+\end{equation}
+where $\alpha_g$ is the overall feature mean, $X_{ij}\beta_g$ the covariate effect, $\gamma_{ig}$ and $\delta_{ig}$ the additive and multiplicative site effects, and $\epsilon_{ijg}$ the error. The harmonized value is
+\begin{equation}
+y^{\text{ComBat}}_{ijg}=\frac{y_{ijg}-\hat{\alpha}_g-X_{ij}\hat{\beta}_g-\hat{\gamma}^{*}_{ig}}{\hat{\delta}^{*}_{ig}}+\hat{\alpha}_g+X_{ij}\hat{\beta}_g,
+\label{eq:combat2}
+\end{equation}
+with empirical-Bayes estimates $\hat{\gamma}^{*}_{ig},\hat{\delta}^{*}_{ig}$. Equations~(\ref{eq:combat}) and (\ref{eq:combat2}) need site parameters, which cannot be estimated for a held-out site without using its data. We therefore separate arms by what the held-out site contributes: (i) \emph{none}, raw features; (ii) \emph{strictly inductive}, ComBat fitted on training sites with the held-out site left unmodified, which is what the in-fold implementation does for an unseen site; (iii) \emph{transductive}, the held-out site standardized by its own unlabeled mean and variance; (iv) \emph{site regression}, site-as-covariate removal fitted on training sites; and (v) \emph{leaky}, ComBat fitted on all pooled data before splitting, included deliberately as a wrong arm. Arms are compared with the strictly inductive arm by paired bootstrap differences with Holm correction.
+
+\subsection{Uncertainty methods}
+\label{sec:unc}
+Probabilities are calibrated by temperature scaling \cite{guo2017} or isotonic regression. Split conformal prediction \cite{angelopoulos2023,vovk2005} uses scores $1-\hat{p}(y\mid x)$ (LAC), APS \cite{romano2020}, and Mondrian class-conditional variants at $\alpha\in\{0.10,0.05\}$. The prediction set is
+\begin{equation}
+C(x_{n+1})=\{y\in\{0,1\}: 1-\hat{p}(y\mid x_{n+1})\le\hat{q}\},
+\label{eq:cset}
+\end{equation}
+where $\hat{p}(y\mid x)$ is the calibrated class probability and $\hat{q}$ the empirical quantile of calibration scores,
+\begin{equation}
+\hat{q}=\text{Quantile}\!\left(\{s_i\}_{i=1}^{n_{cal}};\ \tfrac{\lceil (n_{cal}+1)(1-\alpha)\rceil}{n_{cal}}\right),
+\label{eq:q}
+\end{equation}
+with $s_i=1-\hat{p}(y_i\mid x_i)$ and $n_{cal}$ the number of calibration observations. We report coverage, mean set size $\bar{s}$, and the fractions $f_{\text{empty}},f_{\text{single}},f_{\text{both}}$ of empty, single-label, and two-label sets, verifying by unit test that
+\begin{equation}
+\bar{s}=0\cdot f_{\text{empty}}+1\cdot f_{\text{single}}+2\cdot f_{\text{both}}.
+\label{eq:setsize}
+\end{equation}
+Three allocations of the training data are compared: (V1) \emph{shared}, one held-out portion used for both temperature scaling and the conformal quantile; (V2) \emph{disjoint}, the training partition split into proper-train (60\%), calibrator (20\%), and conformal-calibration (20\%) subsets, with disjointness checked by unit test; and (V3) \emph{site-grouped}, three whole training sites reserved for conformal calibration and 16 used for training. A three-way policy outputs screen-positive, screen-negative, or refer-for-review. Fig.~\ref{fig:fig1_pipeline} summarizes the pipeline.
+
+\paperfig{fig1_pipeline}{1.0}{End-to-end pipeline from raw questionnaire and ABIDE data through leakage-safe evaluation to uncertainty-aware decision support.}
+
+%============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Questionnaire tautology audit}
+Table~\ref{tab:taut} reports rule recovery. Eq.~(\ref{eq:rule}) with $\tau=7$ (AQ-10 cohorts) or $\tau=4$ (Q-CHAT-10) reproduces every label. The published AQ-10 cutoff is 6 \cite{allison2012}, but applying it leaves 10.3--16.5\% of adult, adolescent, and child labels discordant (Table~\ref{tab:sweep}). Demographics-only AUROC is 0.447--0.580, and the TI of Eq.~(\ref{eq:ti}) ranges from 0.84 to 1.11 (clipped 0.84--1.00). Because $\mathrm{AUROC}_{\text{items}}\approx1$ in all cohorts, TI here is close to $2(1-\mathrm{AUROC}_{\text{clean}})$, a rescaling of the clean AUROC; the absolute drop (0.42--0.55) conveys the same information. The child value above 1 arises because $\mathrm{AUROC}_{\text{clean}}=0.447<0.5$. All values come from one run with five seeds and five folds per cohort.
+
+\begin{table}[t]
+\caption{Rule recovery and Tautology Index after removing identical records. All cutoffs give 100.00\% concordance.}
+\label{tab:taut}
+\centering
+\scriptsize
+\begin{tabular}{lrcccc}
+\hline
+Cohort & $N$ & $\tau$ & Clean AUROC & TI raw & Drop \\\hline
+Adult & 667 & 7 & 0.580 & 0.840 & 0.420 \\
+Adolescent & 97 & 7 & 0.518 & 0.964 & 0.477 \\
+Child & 262 & 7 & 0.447 & 1.105 & 0.553 \\
+Toddler & 850 & 4 & 0.553 & 0.895 & 0.447 \\\hline
+\end{tabular}
+\\[2pt]
+{\scriptsize 95\% CIs: clean AUROC [0.558,0.602], [0.448,0.590], [0.402,0.491], [0.534,0.571]; TI [0.797,0.884], [0.862,1.069], [1.044,1.168], [0.858,0.932].}
+\end{table}
+
+\begin{table}[t]
+\caption{Threshold sweep concordance (discordant records).}
+\label{tab:sweep}
+\centering
+\scriptsize
+\begin{tabular}{lccc}
+\hline
+$\tau$ & Adult & Adolescent & Child \\\hline
+5 & 77.36\% (151) & 78.35\% (21) & 70.61\% (77) \\
+6 & 89.66\% (69) & 83.51\% (16) & 85.50\% (38) \\
+7 & 100.00\% (0) & 100.00\% (0) & 100.00\% (0) \\
+8 & 91.45\% (57) & 82.47\% (17) & 84.73\% (40) \\\hline
+\end{tabular}
+\end{table}
+
+Removing identical records matters (Table~\ref{tab:dedup}): it changes class balance (for example the toddler ASD proportion from 69.1\% to 64.9\%) and TI, so both versions are reported. On the items, logistic regression reaches 95.55--100.00\% and tree ensembles 85.68--95.33\% accuracy (Table~\ref{tab:qclf}); we hypothesize that axis-aligned splits approximate a diagonal boundary poorly but did not test this beyond a depth sweep. Fig.~\ref{fig:fig2_tautology_ablation} shows the ablation.
+
+\begin{table}[t]
+\caption{Effect of removing identical records.}
+\label{tab:dedup}
+\centering
+\scriptsize
+\begin{tabular}{lrrcc}
+\hline
+Cohort & Raw $N$ & Kept & ASD\% (before$\to$after) & TI (before$\to$after) \\\hline
+Adult & 704 & 667 & 75.7$\to$74.5 & 0.781$\to$0.840 \\
+Adolescent & 104 & 97 & 60.6$\to$58.8 & 1.022$\to$0.964 \\
+Child & 292 & 262 & 48.3$\to$51.5 & 1.037$\to$1.105 \\
+Toddler & 1,054 & 850 & 69.1$\to$64.9 & 0.862$\to$0.895 \\\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Items-only accuracy (\%, repeated stratified CV).}
+\label{tab:qclf}
+\centering
+\scriptsize
+\begin{tabular}{lrrrr}
+\hline
+Model & Adult & Adol. & Child & Toddler \\\hline
+Logistic regression & 99.96 & 95.55 & 99.43 & 100.00 \\
+LightGBM & 94.27 & 88.03 & 91.26 & 94.33 \\
+XGBoost & 94.02 & 87.32 & 89.84 & 94.05 \\
+CatBoost & 93.96 & 85.68 & 90.69 & 95.33 \\\hline
+\end{tabular}
+\end{table}
+
+\paperfig{fig2_tautology_ablation}{1.0}{AUROC for the four feature sets in each questionnaire cohort. Performance falls to near chance without label-defining features.}
+
+\subsection{Scanner confounding and site-aware generalization}
+Fig.~\ref{fig:fig_cc200_heatmaps} gives a descriptive view of the group difference in mean connectivity and of average model weights; it is exploratory and not evidence of a biomarker. Table~\ref{tab:bench} and Fig.~\ref{fig:fig3_loso_vs_random} compare random CV with LOSO. The gap changes sign across models and lies within the confidence intervals, so we did not detect random-CV inflation at this sample size. Intervals of the top models overlap, so we claim no ranking. A confound-only model (motion, age, sex, FIQ) reached a LOSO AUROC of 0.5588.
+
+\begin{table}[t]
+\caption{ABIDE-I ($N=854$): AUROC under LOSO and random CV (intervals in Fig.~\ref{fig:fig3_loso_vs_random}).}
+\label{tab:bench}
+\centering
+\scriptsize
+\begin{tabular}{lcccc}
+\hline
+Model & LOSO & Random & Gap & LOSO acc. \\\hline
+Random forest & 0.7003 & 0.6998 & $-0.0005$ & 65.11\% \\
+LightGBM & 0.6992 & 0.7019 & $+0.0027$ & 64.29\% \\
+Extra trees & 0.6867 & 0.6959 & $+0.0092$ & 63.11\% \\
+Autoencoder & 0.6820 & 0.6685 & $-0.0135$ & 62.65\% \\
+Linear SVM & 0.6765 & 0.6888 & $+0.0123$ & 63.11\% \\
+Small MLP & 0.6671 & 0.6724 & $+0.0053$ & 61.83\% \\
+Logistic reg.\textsuperscript{a} & 0.6593 & 0.6728 & $+0.0135$ & 61.71\% \\
+Tangent logistic\textsuperscript{b} & 0.6092 & n/a & n/a & 59.72\% \\\hline
+\end{tabular}
+\\[2pt]
+{\scriptsize \textsuperscript{a} The LOSO value equals the strictly inductive ComBat arm in Table~\ref{tab:harm}; with raw features, logistic-regression LOSO AUROC is 0.6776.\\
+\textsuperscript{b} Tangent logistic was evaluated under LOSO only.}
+\end{table}
+
+LOSO performance is above chance. For logistic regression the subject-level interval $[0.6215,0.6962]$ and site-cluster interval $[0.6075,0.7045]$ exclude 0.5, accuracy was 61.71\% (527/854) against a 53.4\% majority-class rate, and the within-site permutation test (Eq.~(\ref{eq:perm}), $B=10{,}000$) gave $c=0$ and $p=1.0\times10^{-4}$, the resolution limit of the test (Fig.~\ref{fig:fig_permutation_histogram}).
+
+\emph{Pooled versus within-site performance.} Pooled LOSO AUROC mixes within-site discrimination with between-site differences in score level and prevalence. A score using no imaging data that assigns each subject its own site's ASD prevalence reaches AUROC 0.590, so part of the pooled value could come from site prevalence. After $z$-scoring predictions within each held-out site, AUROC was 0.666 for logistic regression, 0.693 for the linear SVM, and 0.722 for random forest, indicating that within-site ranking signal remains (this diagnostic is not deployable). Per-site LOSO AUROC (Fig.~\ref{fig:fig_persite_forest}) ranged from 0.3654 (OHSU, $n=25$) to 0.9375 (CMU, $n=8$), median 0.6464 and mean 0.6616; much of this spread is expected from small site samples, so we do not interpret individual sites. On the non-quality-filtered cohort ($N=989$), LOSO AUROC was 0.6985 [0.6640, 0.7315], which we treat as a caution because lower-quality scans can add motion and site structure.
+
+\emph{Site-associated information.} Site identity captures scanner hardware and acquisition protocol but also recruitment, demographics, and population differences, so a site probe cannot isolate scanner effects. In a controlled probe, phenotypic variables alone (age, sex, FIQ, motion, diagnosis) decoded the site with 22.13\% (logistic regression) and 27.17\% (random forest) accuracy against a 19.91\% majority-site rate. Connectomes after in-fold regression of age, sex, FIQ, motion, and diagnosis still decoded the site with 73.54\% accuracy (95\% CI 70.61--76.46\%; balanced accuracy 64.77\%; chance 5\%; Fig.~\ref{fig:fig_site_confusion_matrix}). We describe this as site-associated information in connectivity features, without attributing it to hardware alone.
+
+\paperfig{fig_cc200_heatmaps}{1.0}{Descriptive mean CC200 connectivity difference (ASD minus control) and mean absolute logistic-regression weights across LOSO folds.}
+\paperfig{fig3_loso_vs_random}{1.0}{AUROC with 95\% confidence intervals under random CV and LOSO for each model.}
+\paperfig{fig_persite_forest}{1.0}{Per-site LOSO AUROC with 95\% confidence intervals and site sizes.}
+\paperfig{fig_site_confusion_matrix}{0.95}{Site-decoding confusion matrix after in-fold deconfounding (73.54\% accuracy; 19.91\% majority-site rate).}
+\paperfig{fig_permutation_histogram}{0.95}{Within-site permutation null for LOSO AUROC ($B=10{,}000$); observed 0.6593, $p=1.0\times10^{-4}$.}
+
+\subsection{Harmonization}
+Table~\ref{tab:harm} and Fig.~\ref{fig:fig5_harmonization} compare the arms of Sect.~\ref{sec:harm}. Fitting ComBat on all pooled data before splitting changed AUROC by $+0.0096$ (95\% CI $[-0.0071,0.0260]$, raw $p=0.262$, Holm $p=1.000$), so we detect no leakage inflation at this sample size, and the comparison is not powered to exclude a small effect. Because ComBat cannot estimate site parameters for an unseen site, the in-fold arm only harmonizes training sites, and no harmonization arm improved on raw features. The transductive and leaky arms yielded the same pooled AUROC to four decimals.
+
+\begin{table}[t]
+\caption{Harmonization arms (LOSO); $\Delta$ relative to strictly inductive ComBat (pairwise Holm-corrected $p$-values reported for ComBat arms against strictly inductive ComBat).}
+\label{tab:harm}
+\centering
+\scriptsize
+\begin{tabular}{lcc}
+\hline
+Arm & AUROC [95\% CI] & $\Delta$ (Holm $p$) \\\hline
+None & 0.6776 [0.641, 0.714] & $+0.0183$ (---) \\
+Site regression & 0.6679 [0.631, 0.704] & $+0.0086$ (---) \\
+Strict. inductive & 0.6593 [0.621, 0.698] & reference \\
+Transductive & 0.6689 [0.632, 0.706] & $+0.0096$ (1.000) \\
+Leaky ComBat & 0.6689 [0.632, 0.705] & $+0.0096$ (1.000) \\\hline
+\end{tabular}
+\\[2pt]
+{\scriptsize $\Delta$ for transductive and leaky: 95\% CI $[-0.0071,0.0260]$.}
+\end{table}
+
+\paperfig{fig5_harmonization}{0.9}{AUROC with 95\% confidence intervals for each harmonization arm.}
+
+\subsection{Comparison with reported results}
+Table~\ref{tab:prior} places our matched-protocol results beside reported values; cohorts, atlases, preprocessing, and metrics differ, so it is descriptive.
+
+\begin{table}[t]
+\caption{Reported versus our LOSO results (not like-for-like).}
+\label{tab:prior}
+\centering
+\scriptsize
+\begin{tabular}{p{1.5cm}p{1.6cm}p{1.0cm}p{2.5cm}}
+\hline
+Study & Protocol & Reported & Ours \\\hline
+Heinsfeld \cite{heinsfeld2018} & Random 10-fold & 70.0\% & AE: 62.65\%, AUROC 0.682 \\
+Abraham \cite{abraham2017} & Leave-center & 67.0\% & RF: 65.11\%, AUROC 0.700 \\
+Kan \cite{kan2022} & 5-fold strat. & 73.2\% & LR: 61.71\%, AUROC 0.659 \\\hline
+\end{tabular}
+\end{table}
+
+%============================================================
+\section{Uncertainty-aware decision support}
+\label{sec:conf}
+Table~\ref{tab:conf} and Fig.~\ref{fig:fig_conformal_grouped_bar} report conformal results under LOSO, and Eq.~(\ref{eq:setsize}) held in every case. With a shared calibration set (V1), coverage was 87.0\% at a nominal 90\% (92.39\% at 95\%); with disjoint subsets (V2) it was 89.58\% and with site-grouped calibration (V3) 89.70\%, so most of the shortfall disappears once calibration and conformal data are separated. In the shared allocation, per-site coverage was unstable (Fig.~\ref{fig:fig7_conformal_per_site}): 4 sites over-covered ($>95\%$), 11 under-covered ($<85\%$), and 5 fell between, consistent with exchangeability failing under site shift; per-site results were not recomputed for V2 and V3. Valid coverage is reached with large sets: mean sizes of 1.6--1.7 mean that most predictions contain both labels, and on leak-free adult demographics sets contained both labels for more than half of cases. The leaky contrast row looks excellent only because the task is a sum, so calibration and abstention metrics on a tautological task are not evidence of a trustworthy tool. Reliability diagrams are in Fig.~\ref{fig:fig6_reliability} and the risk--coverage trade-off in Fig.~\ref{fig:fig8_risk_coverage}. Abstention lowers error on retained cases (70.5\% decided accuracy at 59.5\% referral, V1, 90\%) but does not eliminate errors. A conformal triage layer can run in the browser so answers are scored on the device without sending data to a server; edge deployment is future work, and the demo reads precomputed results only.
+
+\begin{table}[t]
+\caption{Conformal prediction (ABIDE LOSO unless noted). The tabular rows use the shared allocation and were not re-run with disjoint subsets.}
+\label{tab:conf}
+\centering
+\scriptsize
+\begin{tabular}{lcccc}
+\hline
+Setting & Nominal & Cover & Size & Referral \\\hline
+ABIDE V1 shared & 90\% & 87.00\% & 1.595 & 59.5\% \\
+ABIDE V1 shared & 95\% & 92.39\% & 1.733 & 73.3\% \\
+ABIDE V2 disjoint & 90\% & 89.58\% & 1.664 & --- \\
+ABIDE V3 site-grouped & 90\% & 89.70\% & 1.635 & --- \\
+Adult demographics & 90\% & 89.96\% & 1.553 & 55.3\% \\
+Adult demographics & 95\% & 94.15\% & 1.768 & 76.8\% \\
+Adult items (leaky) & 90\% & 97.76\% & 0.978 & 2.24\% \\\hline
+\end{tabular}
+\end{table}
+
+\paperfig{fig_conformal_grouped_bar}{1.0}{Conformal coverage, set-size composition, and referral burden by setting.}
+\paperfig{fig7_conformal_per_site}{1.0}{Per-site conformal coverage under LOSO (shared calibration) against the 90\% nominal level.}
+\paperfig{fig6_reliability}{1.0}{Reliability diagrams before and after temperature scaling.}
+\paperfig{fig8_risk_coverage}{0.95}{Risk--coverage curves for selective prediction.}
+
+%============================================================
+\section{Literature meta-audit (provisional)}
+\label{sec:lit}
+We coded 33 published studies (2013--2026) found by targeted web search, without a formal systematic-review protocol: 16 on UCI or Kaggle questionnaire data and 17 on ABIDE. Extraction was AI-assisted from open-access full text for 31 papers and from abstracts for 2. Agreement between two passes of the same workflow shows consistency, not accuracy, and 23 of 33 rows are flagged for human verification, so the counts are provisional. Among the 16 questionnaire papers, 15 used the label-defining items. Among 17 ABIDE papers, 10 used pooled random CV, 4 site-wise, and 3 subject-wise evaluation; across all 33 papers, 2 reported calibration or uncertainty. In a conservative subset of the 10 full-text papers not flagged for review, 8 of 10 used random splits, 6 of 10 pooled preprocessing, and 9 of 10 reported neither calibration nor uncertainty. The corpus is small and not randomly sampled, so these figures illustrate the problem and are not field-wide prevalence. The coding worksheet and a script that recomputes the counts from human-verified entries are in the repository.
+
+%============================================================
+\section{Discussion}
+\label{sec:disc}
+Table~\ref{tab:verdicts} summarizes the verdicts.
+
+\begin{table}[t]
+\caption{Hypotheses and verdicts.}
+\label{tab:verdicts}
+\centering
+\scriptsize
+\begin{tabular}{p{2.5cm}p{1.3cm}p{2.9cm}}
+\hline
+Hypothesis & Verdict & Evidence \\\hline
+Labels reproduced by an item-sum rule & Supported & 100\% concordance; clean AUROC 0.447--0.580 \\
+Connectomes carry site information & Supported & 73.54\% vs 19.91\% base rate \\
+Random CV inflates AUROC vs LOSO & Not detected & Gaps $-0.0135$ to $+0.0135$ \\
+Leaky ComBat inflates performance & Not supported & $\Delta=+0.0096$, CI includes 0 \\
+Calibrated abstention is trustworthy support & Partial & Coverage 87.0--89.7\%; large sets \\\hline
+\end{tabular}
+\end{table}
+
+\textbf{Questionnaires.} When labels are reproduced exactly by an item-sum rule, high accuracy measures knowledge of the rule. This does not exclude learning clinically meaningful structure on prospective cohorts with independent gold-standard assessments such as the ADOS-2.
+
+\textbf{Neuroimaging.} Connectomes carry site-associated information, and honest LOSO performance is modest. We expected random CV to look better than LOSO but did not find that on the full cohort. Possible reasons include weak entanglement of diagnosis and site signal, limited power per site, and published inflation stemming from other choices such as pooled preprocessing; our design cannot separate these. Site prevalence alone gives AUROC 0.590, so pooled AUROC should be accompanied by within-site results.
+
+\textbf{Uncertainty.} Conformal prediction behaves as designed when calibration data are disjoint, but with a weak classifier it covers by outputting both labels, and it is fragile under site shift when allocation is not separated.
+
+\textbf{Checklist.} (1) Test whether a label is reproduced by a rule on the inputs; (2) report performance without label-defining features and the absolute AUROC drop; (3) report sensitivity to identical-record removal; (4) split by subject; (5) fit preprocessing, selection, and harmonization on training data only; (6) report LOSO beside random CV with site sizes; (7) report within-site and prevalence-only baselines; (8) report controlled site probes; (9) compare with a majority-class baseline; (10) use site-cluster intervals and permutation tests with stated resolution; (11) state how harmonization treats unseen sites; (12) use disjoint calibration and conformal data; (13) report per-site coverage and set sizes; (14) release code, seeds, and data versions.
+
+\textbf{Limitations.} The ABIDE cohort has 854 quality-checked subjects, fewer than the commonly cited figure, and ABIDE-II validation was not possible. Pooled LOSO AUROC mixes sites with different prevalence. Model intervals overlap, so the leaderboard is not a ranking. The harmonization comparison cannot exclude a small effect, and two arms gave identical pooled AUROC. The autoencoder baseline is a simplified re-implementation. Questionnaire datasets are small, contain identical rows that may be distinct individuals, and are not clinically ascertained. Per-site conformal coverage was not recomputed for disjoint allocation. The literature audit is AI-assisted and awaits human verification.
+
+\textbf{Future work.} We plan to validate on ABIDE-II and other multi-site cohorts; test harmonization methods designed for unseen sites, such as few-shot site calibration and domain adaptation; evaluate site-aware or weighted conformal prediction with per-site coverage guarantees; complete human verification of the literature audit; and assess screening tools prospectively against independent clinical assessment instead of screening-derived labels.
+
+%============================================================
+\section{Conclusion}
+\label{sec:concl}
+Public questionnaire labels are reproduced exactly by a threshold on the item sum, so near-perfect accuracy on them says little about screening ability. On the full ABIDE-I cohort, connectomes carry site-associated information, honest LOSO performance is modest (AUROC 0.61--0.70), and we found no consistent random-CV inflation and no detectable effect of fitting ComBat on all data. Conformal prediction gives near-nominal coverage only with disjoint calibration data and at the cost of large prediction sets. Code and scripts are available at \url{https://github.com/Mohit-ccreate/autism}.
+
+\par\smallskip{\small\textit{Data availability.} All data are public (UCI Machine Learning Repository, Kaggle, ABIDE-I Preprocessed Connectomes Project); derived results are in the repository. This is a research prototype and not a diagnostic tool.}
+
+\bibliography{references}
+
+\end{document}

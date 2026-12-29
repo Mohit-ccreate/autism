@@ -1,0 +1,197 @@
+{
+  "missingness": {
+    "Adult": {
+      "n_raw": 704,
+      "columns_with_missing": {
+        "age": 2,
+        "ethnicity": 95,
+        "relation": 95
+      }
+    },
+    "Adolescent": {
+      "n_raw": 104,
+      "columns_with_missing": {
+        "ethnicity": 6,
+        "relation": 6
+      }
+    },
+    "Child": {
+      "n_raw": 292,
+      "columns_with_missing": {
+        "age": 4,
+        "ethnicity": 43,
+        "relation": 43
+      }
+    },
+    "Toddler": {
+      "n_raw": 1054,
+      "columns_with_missing": {}
+    }
+  },
+  "class_distributions": {
+    "Adult": {
+      "raw_N": 704,
+      "raw_ASD": 189,
+      "raw_TD": 515,
+      "raw_ASD_pct": 26.84659090909091,
+      "purged": 37,
+      "purged_pct": 5.255681818181818,
+      "dedup_N": 667,
+      "dedup_ASD": 175,
+      "dedup_TD": 492,
+      "dedup_ASD_pct": 26.236881559220386
+    },
+    "Adolescent": {
+      "raw_N": 104,
+      "raw_ASD": 63,
+      "raw_TD": 41,
+      "raw_ASD_pct": 60.57692307692307,
+      "purged": 7,
+      "purged_pct": 6.730769230769231,
+      "dedup_N": 97,
+      "dedup_ASD": 56,
+      "dedup_TD": 41,
+      "dedup_ASD_pct": 57.73195876288659
+    },
+    "Child": {
+      "raw_N": 292,
+      "raw_ASD": 141,
+      "raw_TD": 151,
+      "raw_ASD_pct": 48.28767123287671,
+      "purged": 30,
+      "purged_pct": 10.273972602739725,
+      "dedup_N": 262,
+      "dedup_ASD": 119,
+      "dedup_TD": 143,
+      "dedup_ASD_pct": 45.41984732824427
+    },
+    "Toddler": {
+      "raw_N": 1054,
+      "raw_ASD": 728,
+      "raw_TD": 326,
+      "raw_ASD_pct": 69.07020872865274,
+      "purged": 204,
+      "purged_pct": 19.35483870967742,
+      "dedup_N": 850,
+      "dedup_ASD": 618,
+      "dedup_TD": 232,
+      "dedup_ASD_pct": 72.70588235294117
+    }
+  },
+  "cross_cohort_exact_items": {
+    "Adult_vs_Adolescent": {
+      "n_shared_item_records": 247,
+      "target_concordant": 247,
+      "target_conflicting": 0
+    },
+    "Adult_vs_Child": {
+      "n_shared_item_records": 580,
+      "target_concordant": 580,
+      "target_conflicting": 0
+    },
+    "Adult_vs_Toddler": {
+      "n_shared_item_records": 2145,
+      "target_concordant": 1973,
+      "target_conflicting": 172
+    },
+    "Adolescent_vs_Child": {
+      "n_shared_item_records": 149,
+      "target_concordant": 149,
+      "target_conflicting": 0
+    },
+    "Adolescent_vs_Toddler": {
+      "n_shared_item_records": 357,
+      "target_concordant": 347,
+      "target_conflicting": 10
+    },
+    "Child_vs_Toddler": {
+      "n_shared_item_records": 821,
+      "target_concordant": 771,
+      "target_conflicting": 50
+    }
+  },
+  "hamming_duplicates": {
+    "Adult": {
+      "n_subjects": 667,
+      "total_pairs": 222111,
+      "exact_same_items_pairs_d0": 1184,
+      "near_duplicate_pairs_d1": 6399,
+      "near_duplicate_pairs_d2": 18022,
+      "fold_leakage_mean": {
+        "straddle_d0": 378.0,
+        "straddle_d1": 2048.4,
+        "straddle_d2": 5789.6
+      }
+    },
+    "Adolescent": {
+      "n_subjects": 97,
+      "total_pairs": 4656,
+      "exact_same_items_pairs_d0": 36,
+      "near_duplicate_pairs_d1": 203,
+      "near_duplicate_pairs_d2": 508,
+      "fold_leakage_mean": {
+        "straddle_d0": 11.6,
+        "straddle_d1": 61.6,
+        "straddle_d2": 163.2
+      }
+    },
+    "Child": {
+      "n_subjects": 262,
+      "total_pairs": 34191,
+      "exact_same_items_pairs_d0": 161,
+      "near_duplicate_pairs_d1": 977,
+      "near_duplicate_pairs_d2": 2790,
+      "fold_leakage_mean": {
+        "straddle_d0": 53.2,
+        "straddle_d1": 314.8,
+        "straddle_d2": 899.6
+      }
+    },
+    "Toddler": {
+      "n_subjects": 850,
+      "total_pairs": 360825,
+      "exact_same_items_pairs_d0": 2144,
+      "near_duplicate_pairs_d1": 10185,
+      "near_duplicate_pairs_d2": 26591,
+      "fold_leakage_mean": {
+        "straddle_d0": 689.6,
+        "straddle_d1": 3284.0,
+        "straddle_d2": 8567.2
+      }
+    }
+  },
+  "site_probe_ci": {
+    "legacy_64_87": {
+      "accuracy": 0.6487119437939111,
+      "wilson_ci": [
+        0.61609411333514,
+        0.6799978945624302
+      ],
+      "balanced_accuracy": 0.5477571064297766,
+      "base_rate": 0.1990632318501171,
+      "description": "Raw connectomes, ANOVA k=200, C=0.1 Logistic Regression on N=854"
+    },
+    "deconfounded_73_54": {
+      "accuracy": 0.7353629976580797,
+      "bootstrap_ci": [
+        0.7060889929742389,
+        0.7646370023419203
+      ],
+      "balanced_accuracy": 0.6476877589483883,
+      "balanced_accuracy_ci": [
+        0.6111915984939182,
+        0.6846876366231702
+      ],
+      "base_rate": 0.1990632318501171,
+      "description": "In-fold regression of age, sex, FIQ, motion, diagnosis; k=500, C=1.0 on N=854"
+    },
+    "raw_75_76": {
+      "accuracy": 0.7576112412177985,
+      "bootstrap_ci": [
+        0.7295081967213115,
+        0.7868852459016393
+      ],
+      "description": "Raw connectomes, k=500, C=1.0 on N=854"
+    }
+  }
+}

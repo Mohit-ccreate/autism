@@ -1,0 +1,69 @@
+{
+  "title": "Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening",
+  "upload_type": "software",
+  "license": "MIT",
+  "publication_date": "2026-12-05",
+  "description": "Reproducible audit, multi-site ABIDE-I Leave-One-Site-Out (LOSO) benchmark across eight classifier families, fold-isolated probability calibration (Temperature Scaling, Platt Scaling, Isotonic Regression), Standard LAC vs. class-conditional Mondrian and sex-stratified conformal triage, Bayes prevalence-adjusted Decision Curve Analysis (DCA), and multi-configuration scanner probing scripts and results for public autism screening datasets.",
+  "creators": [
+    {
+      "name": "Patil, Ratna",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune, India"
+    },
+    {
+      "name": "Agrawal, Mohit",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune, India"
+    },
+    {
+      "name": "Agrawal, Tanay",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune, India"
+    },
+    {
+      "name": "Sinkar, Yogita",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vidya Pratikshan Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, India"
+    },
+    {
+      "name": "Bhandare, Shreyash",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune, India"
+    },
+    {
+      "name": "Bagade, Vibhav",
+      "affiliation": "Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune, India"
+    }
+  ],
+  "keywords": [
+    "Neurodevelopmental disorder",
+    "Machine learning reproducibility",
+    "Circular labeling",
+    "Multi-site functional neuroimaging",
+    "Uncertainty quantification",
+    "Decision curve analysis",
+    "Brain connectivity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mohit-ccreate/autism/tree/v1.0-ijai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.24432/C5F019",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.24432/C5V89T",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.24432/C5659W",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3389/conf.fninf.2013.09.00041",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

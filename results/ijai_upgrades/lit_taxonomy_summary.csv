@@ -1,0 +1,4 @@
+group,n_studies,target_tautology_Y,global_preprocessing_N,global_preprocessing_unclear,random_split,site_or_subject_split,no_calibration_N,no_uncertainty_N,no_external_validation_N,harmonization_none,verified_fulltext_checkN,needs_human_check_Y,abstract_only
+overall,33,15,15,2,24,7,32,31,28,30,10,23,2
+tabular,16,15,10,2,14,0,15,15,15,16,5,11,2
+neuroimaging,17,0,5,0,10,7,17,16,13,14,5,12,0

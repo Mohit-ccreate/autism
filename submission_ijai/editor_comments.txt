@@ -1,0 +1,51 @@
+COMMENTS FOR THE EDITOR
+IAES International Journal of Artificial Intelligence (IJ-AI)
+
+Manuscript Title: Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening
+Corresponding Author: Mohit Agrawal (mohit.agrawal24@vit.edu)
+Co-Authors: Ratna Patil, Mohit Agrawal, Tanay Agrawal, Ayush Bagde, Shreyash Bhandare, Vibhav Bagade
+Affiliation: Department of Artificial Intelligence & Data Science, Vishwakarma Institute of Technology, Pune 411037, India
+
+--------------------------------------------------------------------------------
+1. ORIGINALITY, SCOPE, AND PRIOR-VERSION DISCLOSURE
+--------------------------------------------------------------------------------
+[AUTHORS MUST CONFIRM ICICC-2027 SUBMISSION/WITHDRAWAL/EXTENSION STATUS HERE — see submission_ijai/must_confirm.md]
+
+This manuscript presents an original, end-to-end reproducibility, calibration, and clinical utility audit of automated autism screening across four public behavioral datasets (1,876 unique profiles) and the 20-site ABIDE-I neuroimaging cohort (N = 854). None of the text overlaps substantively with prior public drafts (verified 8-gram word overlap is 0.67% against earlier conference LaTeX files and 4.03% combined union overlap against internal working drafts; 0 matching preprints were found on arXiv).
+
+If disclosed relative to an earlier preliminary conference draft, this journal submission expands the study with substantial new methodology and empirical validation:
+  (1) An eight-model ABIDE-I Leave-One-Site-Out (LOSO) and 5-seed Random Cross-Validation benchmark evaluated with Holm-adjusted DeLong, McNemar, and multi-site Friedman tests plus B = 10,000 exact permutation tests;
+  (2) Fold-isolated calibration comparisons (Temperature Scaling, Platt Scaling, Isotonic Regression) across neuroimaging and tabular cohorts;
+  (3) Standard LAC vs. class-conditional Mondrian and sex-stratified conformal triage exposing minority class under-coverage (62.86% and 72.41%) and LOSO site-shift under-coverage (87.00%–88.64%);
+  (4) Bayes prior-odds prevalence adjustment and Decision Curve Analysis (DCA) quantifying net benefit at 10% clinic and 2% community base rates; and
+  (5) Multi-configuration 20-site scanner probing (default, tuned, OLS-deconfounded, and phenotype-only), minimal k-item redundancy curves, and cross-age AQ-10 transfer audits.
+
+All datasets analyzed are publicly available de-identified releases; code and logged experiment artifacts are hosted at https://github.com/Mohit-ccreate/autism (branch main, commit 252779e).
+
+--------------------------------------------------------------------------------
+2. GENERATIVE AI USE DISCLOSURE (IAES POLICY COMPLIANCE)
+--------------------------------------------------------------------------------
+In accordance with IAES editorial guidelines on generative artificial intelligence, the authors disclose that generative AI-assisted tools ([AUTHORS TO SPECIFY: tool name(s), model version(s), and approximate usage dates — see must_confirm.md]) were used strictly for Python script refactoring, automated metadata cross-checking against public DOI registries, and manuscript language/formatting editing during preparation. Generative AI systems did not serve as authors, did not generate scientific findings, and did not originate references or statistics. All experimental numbers reported in the manuscript were computed directly by workspace Python pipelines and verified against saved JSON/CSV logs, all cited references were verified against primary DOI/publisher records, and the human authors take complete responsibility for the integrity, accuracy, and originality of the entire work.
+
+--------------------------------------------------------------------------------
+3. RECOMMENDED INDEPENDENT PEER REVIEWERS
+--------------------------------------------------------------------------------
+All suggested reviewers hold relevant domain expertise, have verified institutional email addresses, have no Vishwakarma Institute of Technology affiliation, and have zero co-authorships with any manuscript author:
+
+1. Dr. Dustin Scheinost, Ph.D.
+   Affiliation: Associate Professor of Radiology & Biomedical Imaging, Biomedical Engineering, Statistics & Data Science, and Yale Child Study Center, Yale School of Medicine, New Haven, CT, USA
+   Institutional Email: dustin.scheinost@yale.edu
+   Verification Source: https://medicine.yale.edu/profile/dustin-scheinost/
+   Expertise: Connectome-based predictive modeling, neuroimaging data leakage, and reproducible multi-site biomarker validation.
+
+2. Prof. Stefano Diciotti, Ph.D.
+   Affiliation: Department of Electrical, Electronic, and Information Engineering "Guglielmo Marconi", University of Bologna, Bologna, Italy
+   Institutional Email: stefano.diciotti@unibo.it
+   Verification Source: https://www.nature.com/articles/s41597-023-02421-7
+   Expertise: Multi-center MRI data harmonization, scanner batch-effect confounding, and cross-site neuroimaging machine learning.
+
+3. Prof. Stephen Bates, Ph.D.
+   Affiliation: Assistant Professor, Department of Electrical Engineering and Computer Science (EECS), Massachusetts Institute of Technology (MIT), Cambridge, MA, USA
+   Institutional Email: s_bates@mit.edu
+   Verification Source: https://www.eecs.mit.edu/people/stephen-bates/ and https://stephenbates19.github.io/
+   Expertise: Conformal prediction, uncertainty quantification, and finite-sample distribution-free calibration under distribution shift.

@@ -1,0 +1,594 @@
+{
+  "total_rows": 33,
+  "orig_flagged_count": 23,
+  "auto_confirmed_from_flagged": 5,
+  "still_pending_manual": 18,
+  "lit_records": [
+    {
+      "row_idx": 1,
+      "first_author": "Ehsan",
+      "year": 2025,
+      "venue": "Diagnostics 15(15):1859",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Prospective Analysis of Asian Type 2 Integrated Lag Screws (Hip Fracture Nail) in Patients with Intertrochanteric Fractures.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "site",
+        "ece",
+        "a1"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Early Detection of Autism Spectrum Disorder Through Automated Machine Learning"
+    },
+    {
+      "row_idx": 2,
+      "first_author": "Hossain",
+      "year": 2021,
+      "venue": "Health Inf Sci Syst 9:16",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=N) (abstract_only_api)",
+      "matched_title": "The Use of Tibial Autogenous Cancellous Bone for Late Secondary Alveolar Bone Grafting in Cleft Patients: A Prospective Study.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Detecting autism spectrum disorder using machine learning techniques: An experimental analysis on toddler, child, adolescent and adult datasets"
+    },
+    {
+      "row_idx": 3,
+      "first_author": "Sollis",
+      "year": 2025,
+      "venue": "Sci Rep 15:26131",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Compact subsets of autism screening items predict clinical diagnoses with a machine learning analysis of the QCHAT-10.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "cross-validation",
+        "site",
+        "ece",
+        "a1",
+        "q-chat",
+        "external"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Compact subsets of autism screening items predict clinical diagnoses with a machine learning analysis of the QCHAT-10"
+    },
+    {
+      "row_idx": 4,
+      "first_author": "Shrivastava",
+      "year": 2024,
+      "venue": "Health Inf Sci Syst 12:12",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=N) (abstract_only_api)",
+      "matched_title": "Autism spectrum disorder detection with kNN imputer and machine learning classifiers via questionnaire mode of screening.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Autism spectrum disorder detection with kNN imputer and machine learning classifiers via questionnaire mode of screening"
+    },
+    {
+      "row_idx": 5,
+      "first_author": "Tartarisco",
+      "year": 2021,
+      "venue": "Diagnostics 11(3):574",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Use of Machine Learning to Investigate the Quantitative Checklist for Autism in Toddlers (Q-CHAT) towards Early Autism Screening.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Use of Machine Learning to Investigate the Quantitative Checklist for Autism in Toddlers (Q-CHAT) towards Early Autism Screening"
+    },
+    {
+      "row_idx": 6,
+      "first_author": "Akter",
+      "year": 2019,
+      "venue": "IEEE Access 7:166509-166527",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Machine Learning-Based Models for Early Stage Detection of Autism Spectrum Disorders",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "Machine Learning-Based Models for Early Stage Detection of Autism Spectrum Disorders"
+    },
+    {
+      "row_idx": 7,
+      "first_author": "Vakadkar",
+      "year": 2021,
+      "venue": "SN Comput Sci 2(5):386",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "abstract_only",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Detection of Autism Spectrum Disorder in Children Using Machine Learning Techniques",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "cross-validation"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Detection of Autism Spectrum Disorder in Children Using Machine Learning Techniques"
+    },
+    {
+      "row_idx": 8,
+      "first_author": "Thabtah",
+      "year": 2022,
+      "venue": "Health Inf Sci Syst 10:20",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=N) (abstract_only_api)",
+      "matched_title": "Autism screening: an unsupervised machine learning approach.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Autism screening: an unsupervised machine learning approach"
+    },
+    {
+      "row_idx": 9,
+      "first_author": "Singh",
+      "year": 2026,
+      "venue": "arXiv:2605.11091",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "DOI_FAIL",
+      "matched_title": null,
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "ASD-Bench: A Four-Axis Comprehensive Benchmark of AI Models for Autism Spectrum Disorder"
+    },
+    {
+      "row_idx": 10,
+      "first_author": "Katlariwala",
+      "year": 2026,
+      "venue": "medRxiv preprint",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "DOI_FAIL",
+      "matched_title": null,
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Questioning the Benchmarks: Hidden Circularity in AQ-10 Autism Screening Datasets"
+    },
+    {
+      "row_idx": 11,
+      "first_author": "Thabtah",
+      "year": 2020,
+      "venue": "Health Informatics J 26(1):264\u2013286",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "A new machine learning model based on induction of rules for autism detection",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "A new machine learning model based on induction of rules for autism detection"
+    },
+    {
+      "row_idx": 12,
+      "first_author": "Kumar",
+      "year": 2022,
+      "venue": "Int J Dev Disabil 68(5):663\u2013674",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "UNCHECKED",
+      "matched_title": null,
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "The diagnosis of ASD using multiple machine learning techniques"
+    },
+    {
+      "row_idx": 13,
+      "first_author": "Rasul",
+      "year": 2023,
+      "venue": "arXiv:2309.11646",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "UNCHECKED",
+      "matched_title": null,
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "An Evaluation of Machine Learning Approaches for Early Diagnosis of Autism Spectrum Disorder"
+    },
+    {
+      "row_idx": 14,
+      "first_author": "Hadi",
+      "year": 2026,
+      "venue": "IAES Int J Artif Intell 15(3):2103-2112",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "abstract_only",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Detection of autism spectrum disorder using multilayer perceptron classifier",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Detection of autism spectrum disorder using multilayer perceptron classifier"
+    },
+    {
+      "row_idx": 15,
+      "first_author": "Abu-Errub",
+      "year": 2025,
+      "venue": "Eng Technol Appl Sci Res 15(5):27954-27959",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Improving Early Autism Detection with Chi-Square Feature Selection, Machine Learning, and Explainable AI",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Improving Early Autism Detection with Chi-Square Feature Selection, Machine Learning, and Explainable AI"
+    },
+    {
+      "row_idx": 16,
+      "first_author": "Hasan",
+      "year": 2023,
+      "venue": "IEEE Access 11:15038-15057",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "A Machine Learning Framework for Early-Stage Detection of Autism Spectrum Disorders",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "A Machine Learning Framework for Early-Stage Detection of Autism Spectrum Disorders"
+    },
+    {
+      "row_idx": 17,
+      "first_author": "Dong",
+      "year": 2025,
+      "venue": "Hum Brain Mapp 46(6):e70190",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Co-Occurrence of Stunting and Off-Track Early Child Development in Low- and Middle-Income Countries.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "site",
+        "ece",
+        "a1"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "A Framework for Comparison and Interpretation of Machine Learning Classifiers to Predict Autism on the ABIDE Dataset"
+    },
+    {
+      "row_idx": 18,
+      "first_author": "Heinsfeld",
+      "year": 2018,
+      "venue": "NeuroImage Clin 17:16-23",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Identification of autism spectrum disorder using deep learning and the ABIDE dataset.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Identification of autism spectrum disorder using deep learning and the ABIDE dataset"
+    },
+    {
+      "row_idx": 19,
+      "first_author": "Abraham",
+      "year": 2017,
+      "venue": "NeuroImage 147:736-745",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Deriving reproducible biomarkers from multi-site resting-state data: An Autism-based example",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Deriving reproducible biomarkers from multi-site resting-state data: An Autism-based example"
+    },
+    {
+      "row_idx": 20,
+      "first_author": "Parisot",
+      "year": 2018,
+      "venue": "Med Image Anal 48:117-130",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Disease prediction using graph convolutional networks: Application to Autism Spectrum Disorder and Alzheimer\u2019s disease",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "Disease prediction using graph convolutional networks: Application to Autism Spectrum Disorder and Alzheimer's disease"
+    },
+    {
+      "row_idx": 21,
+      "first_author": "Eslami",
+      "year": 2019,
+      "venue": "Front Neuroinform 13:70",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Long-term outcome of sphincteroplasty with separate suturing of the internal and the external anal sphincter.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "ece",
+        "external"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "ASD-DiagNet: A Hybrid Learning Approach for Detection of Autism Spectrum Disorder Using fMRI Data"
+    },
+    {
+      "row_idx": 22,
+      "first_author": "Nielsen",
+      "year": 2013,
+      "venue": "Front Hum Neurosci 7:599",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "The evolving role of physiotherapists in pre-employment screening for workplace injury prevention: are functional capacity evaluations the answer?",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "loso",
+        "site",
+        "ece",
+        "a1"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Multisite functional connectivity MRI classification of autism: ABIDE results"
+    },
+    {
+      "row_idx": 23,
+      "first_author": "Plitt",
+      "year": 2015,
+      "venue": "NeuroImage Clin 7:359-366",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Functional connectivity classification of autism identifies highly predictive brain features but falls short of biomarker standards.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Functional connectivity classification of autism identifies highly predictive brain features but falls short of biomarker standards"
+    },
+    {
+      "row_idx": 24,
+      "first_author": "Huang",
+      "year": 2020,
+      "venue": "MICCAI 2020 (LNCS 12267)",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Revisiting 3D Context Modeling with Supervised Pre-training for Universal Lesion Detection in CT Slices",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Edge-variational Graph Convolutional Networks for Uncertainty-aware Disease Prediction"
+    },
+    {
+      "row_idx": 25,
+      "first_author": "Li",
+      "year": 2018,
+      "venue": "Front Neurosci 12:491",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "A Novel Transfer Learning Approach to Enhance Deep Neural Network Classification of Brain Functional Connectomes.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "cross-validation",
+        "cross validation",
+        "site",
+        "ece"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "A Novel Transfer Learning Approach to Enhance Deep Neural Network Classification of Brain Functional Connectomes"
+    },
+    {
+      "row_idx": 26,
+      "first_author": "Guo",
+      "year": 2017,
+      "venue": "Front Neurosci 11:460",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Diagnosing Autism Spectrum Disorder from Brain Resting-State Functional Connectivity Patterns Using a Deep Neural Network with a Novel Feature Selection Method.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "cross-validation",
+        "cross validation",
+        "site",
+        "ece",
+        "external"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Diagnosing Autism Spectrum Disorder from Brain Resting-State Functional Connectivity Patterns Using a Deep Neural Network with a Novel Feature Selection Method"
+    },
+    {
+      "row_idx": 27,
+      "first_author": "Bi",
+      "year": 2018,
+      "venue": "Front Genet 9:18",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Classification of Autism Spectrum Disorder Using Random Support Vector Machine Cluster.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Classification of Autism Spectrum Disorder Using Random Support Vector Machine Cluster"
+    },
+    {
+      "row_idx": 28,
+      "first_author": "Shao",
+      "year": 2023,
+      "venue": "BMC Bioinformatics 24:363",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "A heterogeneous graph convolutional attention network method for classification of autism spectrum disorder.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "A heterogeneous graph convolutional attention network method for classification of autism spectrum disorder"
+    },
+    {
+      "row_idx": 29,
+      "first_author": "Traut",
+      "year": 2022,
+      "venue": "NeuroImage 255:119171",
+      "orig_needs_human_check": "N",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Insights from an autism imaging biomarker challenge: Promises and threats to biomarker discovery",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": false,
+      "csv_title": "Insights from an autism imaging biomarker challenge: Promises and threats to biomarker discovery"
+    },
+    {
+      "row_idx": 30,
+      "first_author": "Sherkatghanad",
+      "year": 2020,
+      "venue": "Front Neurosci 13:1325",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=Y)",
+      "matched_title": "Automated Detection of Autism Spectrum Disorder Using a Convolutional Neural Network.",
+      "has_fulltext_xml": true,
+      "method_keywords_found": [
+        "cross-validation",
+        "leave-one",
+        "site",
+        "ece"
+      ],
+      "still_requires_manual_check": false,
+      "csv_title": "Automated Detection of Autism Spectrum Disorder Using a Convolutional Neural Network"
+    },
+    {
+      "row_idx": 31,
+      "first_author": "Dvornek",
+      "year": 2017,
+      "venue": "MLMI 2017 (LNCS 10433)",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "EPMC_OK (OA=N) (abstract_only_api)",
+      "matched_title": "Identifying Autism from Resting-State fMRI Using Long Short-Term Memory Networks.",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Identifying Autism from Resting-State fMRI Using Long Short-Term Memory Networks"
+    },
+    {
+      "row_idx": 32,
+      "first_author": "Ktena",
+      "year": 2018,
+      "venue": "NeuroImage 169:431-442",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "CROSSREF_OK",
+      "matched_title": "Metric learning with spectral graph convolutions on brain connectivity networks",
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Distance Metric Learning using Graph Convolutionn Networks: Application to Functional Brain Networks"
+    },
+    {
+      "row_idx": 33,
+      "first_author": "Kan",
+      "year": 2022,
+      "venue": "NeurIPS 2022",
+      "orig_needs_human_check": "Y",
+      "orig_evidence_level": "full_text",
+      "api_status": "DOI_FAIL",
+      "matched_title": null,
+      "has_fulltext_xml": false,
+      "method_keywords_found": [],
+      "still_requires_manual_check": true,
+      "csv_title": "Brain Network Transformer"
+    }
+  ],
+  "bib_audit": {
+    "missing_article_fields": [
+      {
+        "key": "guo2017",
+        "type": "inproceedings",
+        "missing": [
+          "doi"
+        ],
+        "has_url": true
+      },
+      {
+        "key": "romano2020",
+        "type": "inproceedings",
+        "missing": [
+          "doi"
+        ],
+        "has_url": true
+      },
+      {
+        "key": "tibshirani2019",
+        "type": "inproceedings",
+        "missing": [
+          "doi",
+          "pages"
+        ],
+        "has_url": true
+      },
+      {
+        "key": "liu2024",
+        "type": "inproceedings",
+        "missing": [
+          "doi"
+        ],
+        "has_url": true
+      }
+    ],
+    "checks_2026": {
+      "benammar2026": {
+        "doi": "10.3389/fpubh.2026.1881829",
+        "crossref_resolved": true,
+        "cr_title": "Label leakage unmasked: a trustworthy-AI audit of autism screening models using the CLEAR-RD framework",
+        "cr_container": "Frontiers in Public Health",
+        "cr_volume": "14",
+        "cr_issue": null,
+        "cr_page_or_article": "1881829",
+        "cr_authors": [
+          "Boulbaba Ben Ammar",
+          "Walid Karamti"
+        ]
+      },
+      "onyango2026": {
+        "doi": "10.7759/cureus.115572",
+        "crossref_resolved": true,
+        "cr_title": "Machine Learning Models for Early Autism Spectrum Disorder Detection: Systematic Review With a Pediatric and Engineering Perspective",
+        "cr_container": "Cureus",
+        "cr_volume": null,
+        "cr_issue": null,
+        "cr_page_or_article": null,
+        "cr_authors": [
+          "Chrisphine Onyango",
+          "Lispah N Wanjiku",
+          "Calvince Oketch"
+        ]
+      },
+      "bai2026": {
+        "doi": "10.3389/fmed.2026.1974555",
+        "crossref_resolved": true,
+        "cr_title": "TSCNet: transformer-simplicial convolutional network for functional brain network classification",
+        "cr_container": "Frontiers in Medicine",
+        "cr_volume": "13",
+        "cr_issue": null,
+        "cr_page_or_article": "1974555",
+        "cr_authors": [
+          "Libing Bai",
+          "Guorong Zhang",
+          "Liping Feng",
+          "Lu Shen",
+          "Bin Zhou",
+          "Feng Hu"
+        ]
+      }
+    }
+  }
+}

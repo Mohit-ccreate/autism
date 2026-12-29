@@ -1,0 +1,448 @@
+{
+  "abide_paired_stats": {
+    "pairwise_vs_l2_lr": [
+      {
+        "model": "Logistic Regression (L2)",
+        "auroc": 0.6593052984219343,
+        "accuracy": 0.617096018735363,
+        "auc_diff_vs_ref": 0.0,
+        "delong_z": 0.0,
+        "delong_p": 1.0,
+        "mcnemar_n10": 0,
+        "mcnemar_n01": 0,
+        "mcnemar_p": 1.0,
+        "delong_p_holm": 1.0
+      },
+      {
+        "model": "Linear SVM",
+        "auroc": 0.676474477651415,
+        "accuracy": 0.6311475409836066,
+        "auc_diff_vs_ref": -0.01716917922948058,
+        "delong_z": -2.851552158673017,
+        "delong_p": 0.004350634789865489,
+        "mcnemar_n10": 31,
+        "mcnemar_n01": 43,
+        "mcnemar_p": 0.20099425588307607,
+        "delong_p_holm": 0.026103808739192935
+      },
+      {
+        "model": "Random Forest",
+        "auroc": 0.7002942343295424,
+        "accuracy": 0.6510538641686182,
+        "auc_diff_vs_ref": -0.040988935907608104,
+        "delong_z": -2.928099824550201,
+        "delong_p": 0.0034104053092499443,
+        "mcnemar_n10": 79,
+        "mcnemar_n01": 108,
+        "mcnemar_p": 0.04060285873636784,
+        "delong_p_holm": 0.02387283716474961
+      },
+      {
+        "model": "Extra Trees",
+        "auroc": 0.6866845190866615,
+        "accuracy": 0.6311475409836066,
+        "auc_diff_vs_ref": -0.027379220664726978,
+        "delong_z": -1.9102804865018805,
+        "delong_p": 0.05609710886025455,
+        "mcnemar_n10": 93,
+        "mcnemar_n01": 105,
+        "mcnemar_p": 0.43436976365621416,
+        "delong_p_holm": 0.1121942177205091
+      },
+      {
+        "model": "LightGBM",
+        "auroc": 0.6991977431014722,
+        "accuracy": 0.6428571428571429,
+        "auc_diff_vs_ref": -0.0398924446795379,
+        "delong_z": -2.8503665791746946,
+        "delong_p": 0.004366886714898714,
+        "mcnemar_n10": 90,
+        "mcnemar_n01": 112,
+        "mcnemar_p": 0.13952696844257215,
+        "delong_p_holm": 0.026103808739192935
+      },
+      {
+        "model": "Small MLP",
+        "auroc": 0.667129507185048,
+        "accuracy": 0.6182669789227166,
+        "auc_diff_vs_ref": -0.007824208763113738,
+        "delong_z": -0.8597251641555838,
+        "delong_p": 0.3899405599546333,
+        "mcnemar_n10": 59,
+        "mcnemar_n01": 60,
+        "mcnemar_p": 1.0,
+        "delong_p_holm": 0.3899405599546333
+      },
+      {
+        "model": "Heinsfeld Autoencoder",
+        "auroc": 0.6820092788503923,
+        "accuracy": 0.6264637002341921,
+        "auc_diff_vs_ref": -0.022703980428458115,
+        "delong_z": -2.2958056247854572,
+        "delong_p": 0.02168699769461228,
+        "mcnemar_n10": 60,
+        "mcnemar_n01": 68,
+        "mcnemar_p": 0.536101864250067,
+        "delong_p_holm": 0.08674799077844912
+      },
+      {
+        "model": "Tangent Space Logistic",
+        "auroc": 0.6092413823503482,
+        "accuracy": 0.5971896955503513,
+        "auc_diff_vs_ref": 0.05006391607158611,
+        "delong_z": 2.13990725630018,
+        "delong_p": 0.03236226258025476,
+        "mcnemar_n10": 182,
+        "mcnemar_n01": 165,
+        "mcnemar_p": 0.3903818937754969,
+        "delong_p_holm": 0.09708678774076426
+      }
+    ],
+    "friedman_across_sites": {
+      "n_sites_both_classes": 20,
+      "n_models": 8,
+      "chi2_stat": 42.365107913669064,
+      "p_value": 4.422443195479134e-07
+    }
+  },
+  "minimal_battery_ablation": [
+    {
+      "cohort": "adult",
+      "k_items": 0,
+      "label": "Demographics Only (k=0)",
+      "n": 667,
+      "auroc": 0.5578106852497096,
+      "accuracy": 0.7331334332833583,
+      "f1": 0.06315789473684211,
+      "sensitivity": 0.03428571428571429,
+      "specificity": 0.9817073170731707
+    },
+    {
+      "cohort": "adult",
+      "k_items": 3,
+      "label": "Top-3 Items",
+      "n": 667,
+      "auroc": 0.9215911730545877,
+      "accuracy": 0.8755622188905547,
+      "f1": 0.7381703470031545,
+      "sensitivity": 0.6685714285714286,
+      "specificity": 0.9491869918699187
+    },
+    {
+      "cohort": "adult",
+      "k_items": 4,
+      "label": "Top-4 Items",
+      "n": 667,
+      "auroc": 0.948205574912892,
+      "accuracy": 0.8905547226386806,
+      "f1": 0.7859237536656891,
+      "sensitivity": 0.7657142857142857,
+      "specificity": 0.9349593495934959
+    },
+    {
+      "cohort": "adult",
+      "k_items": 5,
+      "label": "Top-5 Items",
+      "n": 667,
+      "auroc": 0.9593205574912892,
+      "accuracy": 0.8920539730134932,
+      "f1": 0.7942857142857143,
+      "sensitivity": 0.7942857142857143,
+      "specificity": 0.926829268292683
+    },
+    {
+      "cohort": "adult",
+      "k_items": 6,
+      "label": "Top-6 Items",
+      "n": 667,
+      "auroc": 0.9730081300813008,
+      "accuracy": 0.9160419790104948,
+      "f1": 0.8292682926829268,
+      "sensitivity": 0.7771428571428571,
+      "specificity": 0.9654471544715447
+    },
+    {
+      "cohort": "adult",
+      "k_items": 8,
+      "label": "Top-8 Items",
+      "n": 667,
+      "auroc": 0.9878455284552846,
+      "accuracy": 0.9400299850074962,
+      "f1": 0.884393063583815,
+      "sensitivity": 0.8742857142857143,
+      "specificity": 0.9634146341463414
+    },
+    {
+      "cohort": "adult",
+      "k_items": 10,
+      "label": "Top-10 Items",
+      "n": 667,
+      "auroc": 1.0,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 0,
+      "label": "Demographics Only (k=0)",
+      "n": 97,
+      "auroc": 0.5633710801393728,
+      "accuracy": 0.5463917525773195,
+      "f1": 0.6811594202898551,
+      "sensitivity": 0.8392857142857143,
+      "specificity": 0.14634146341463414
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 3,
+      "label": "Top-3 Items",
+      "n": 97,
+      "auroc": 0.8323170731707317,
+      "accuracy": 0.7938144329896907,
+      "f1": 0.8360655737704918,
+      "sensitivity": 0.9107142857142857,
+      "specificity": 0.6341463414634146
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 4,
+      "label": "Top-4 Items",
+      "n": 97,
+      "auroc": 0.9422909407665506,
+      "accuracy": 0.8762886597938144,
+      "f1": 0.896551724137931,
+      "sensitivity": 0.9285714285714286,
+      "specificity": 0.8048780487804879
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 5,
+      "label": "Top-5 Items",
+      "n": 97,
+      "auroc": 0.9435975609756098,
+      "accuracy": 0.845360824742268,
+      "f1": 0.8760330578512396,
+      "sensitivity": 0.9464285714285714,
+      "specificity": 0.7073170731707317
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 6,
+      "label": "Top-6 Items",
+      "n": 97,
+      "auroc": 0.9505662020905923,
+      "accuracy": 0.865979381443299,
+      "f1": 0.8943089430894309,
+      "sensitivity": 0.9821428571428571,
+      "specificity": 0.7073170731707317
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 8,
+      "label": "Top-8 Items",
+      "n": 97,
+      "auroc": 0.9838850174216027,
+      "accuracy": 0.9175257731958762,
+      "f1": 0.9310344827586207,
+      "sensitivity": 0.9642857142857143,
+      "specificity": 0.8536585365853658
+    },
+    {
+      "cohort": "adolescent",
+      "k_items": 10,
+      "label": "Top-10 Items",
+      "n": 97,
+      "auroc": 0.9969512195121951,
+      "accuracy": 0.979381443298969,
+      "f1": 0.9821428571428571,
+      "sensitivity": 0.9821428571428571,
+      "specificity": 0.975609756097561
+    },
+    {
+      "cohort": "child",
+      "k_items": 0,
+      "label": "Demographics Only (k=0)",
+      "n": 262,
+      "auroc": 0.4507257448433919,
+      "accuracy": 0.5419847328244275,
+      "f1": 0.1891891891891892,
+      "sensitivity": 0.11764705882352941,
+      "specificity": 0.8951048951048951
+    },
+    {
+      "cohort": "child",
+      "k_items": 3,
+      "label": "Top-3 Items",
+      "n": 262,
+      "auroc": 0.8872304166421814,
+      "accuracy": 0.8282442748091603,
+      "f1": 0.7982062780269058,
+      "sensitivity": 0.7478991596638656,
+      "specificity": 0.8951048951048951
+    },
+    {
+      "cohort": "child",
+      "k_items": 4,
+      "label": "Top-4 Items",
+      "n": 262,
+      "auroc": 0.9052418170065228,
+      "accuracy": 0.816793893129771,
+      "f1": 0.8064516129032258,
+      "sensitivity": 0.8403361344537815,
+      "specificity": 0.7972027972027972
+    },
+    {
+      "cohort": "child",
+      "k_items": 5,
+      "label": "Top-5 Items",
+      "n": 262,
+      "auroc": 0.9214608920491273,
+      "accuracy": 0.8435114503816794,
+      "f1": 0.825531914893617,
+      "sensitivity": 0.8151260504201681,
+      "specificity": 0.8671328671328671
+    },
+    {
+      "cohort": "child",
+      "k_items": 6,
+      "label": "Top-6 Items",
+      "n": 262,
+      "auroc": 0.9444966797907974,
+      "accuracy": 0.851145038167939,
+      "f1": 0.8368200836820083,
+      "sensitivity": 0.8403361344537815,
+      "specificity": 0.8601398601398601
+    },
+    {
+      "cohort": "child",
+      "k_items": 8,
+      "label": "Top-8 Items",
+      "n": 262,
+      "auroc": 0.9848680731033673,
+      "accuracy": 0.9236641221374046,
+      "f1": 0.9145299145299145,
+      "sensitivity": 0.8991596638655462,
+      "specificity": 0.9440559440559441
+    },
+    {
+      "cohort": "child",
+      "k_items": 10,
+      "label": "Top-10 Items",
+      "n": 262,
+      "auroc": 0.9997649409414116,
+      "accuracy": 0.9923664122137404,
+      "f1": 0.9916666666666667,
+      "sensitivity": 1.0,
+      "specificity": 0.986013986013986
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 0,
+      "label": "Demographics Only (k=0)",
+      "n": 850,
+      "auroc": 0.5464059535766097,
+      "accuracy": 0.7270588235294118,
+      "f1": 0.8419618528610354,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 3,
+      "label": "Top-3 Items",
+      "n": 850,
+      "auroc": 0.9090712532083473,
+      "accuracy": 0.8541176470588235,
+      "f1": 0.9038759689922481,
+      "sensitivity": 0.9433656957928802,
+      "specificity": 0.6163793103448276
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 4,
+      "label": "Top-4 Items",
+      "n": 850,
+      "auroc": 0.9285584756165607,
+      "accuracy": 0.8623529411764705,
+      "f1": 0.9052631578947369,
+      "sensitivity": 0.9045307443365695,
+      "specificity": 0.75
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 5,
+      "label": "Top-5 Items",
+      "n": 850,
+      "auroc": 0.9448408380761075,
+      "accuracy": 0.8858823529411765,
+      "f1": 0.9227091633466136,
+      "sensitivity": 0.9368932038834952,
+      "specificity": 0.75
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 6,
+      "label": "Top-6 Items",
+      "n": 850,
+      "auroc": 0.9621240653944872,
+      "accuracy": 0.8952941176470588,
+      "f1": 0.9299763965381589,
+      "sensitivity": 0.9563106796116505,
+      "specificity": 0.7327586206896551
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 8,
+      "label": "Top-8 Items",
+      "n": 850,
+      "auroc": 0.9853566845218168,
+      "accuracy": 0.9364705882352942,
+      "f1": 0.9568,
+      "sensitivity": 0.9676375404530745,
+      "specificity": 0.853448275862069
+    },
+    {
+      "cohort": "toddler",
+      "k_items": 10,
+      "label": "Top-10 Items",
+      "n": 850,
+      "auroc": 1.0,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0
+    }
+  ],
+  "consensus_top5_items": {
+    "adult": [
+      "A5",
+      "A4",
+      "A9",
+      "A1",
+      "A7"
+    ],
+    "adolescent": [
+      "A5",
+      "A10",
+      "A8",
+      "A3",
+      "A2"
+    ],
+    "child": [
+      "A10",
+      "A4",
+      "A1",
+      "A5",
+      "A8"
+    ],
+    "toddler": [
+      "A2",
+      "A9",
+      "A8",
+      "A5",
+      "A4"
+    ]
+  }
+}

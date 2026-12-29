@@ -1,0 +1,35 @@
+# Overleaf Package & Submission Verification (`CHECKS.md`)
+
+**Single Source of Truth:** `submission/ijai_manuscript_final.docx`  
+**LaTeX Entrypoint:** `main.tex` (with `references.bib`, `iaesarticle.cls`, `IEEEtran.bst`, `CC.png`, `latexmkrc`, `figures/`, `photos/`)
+
+---
+
+## 1. Pre-Submission Checklist (PASS / FAIL Summary)
+
+| Check | Status | Verified Evidence |
+|---|---|---|
+| **1. Clean pdfLaTeX + BibTeX compilation** | **PASS** | `pdflatex -> bibtex -> pdflatex -> pdflatex` exited with code `0` (`0` errors, `0` overfull `\hbox` warnings, `0` `fancyhdr` warnings, `0` undefined citations/references; only 2 benign `\vbox` page-break notices). Standard TeX Live packages only; no `-shell-escape`, no local system fonts, no absolute paths, no external `\input`. `latexmkrc` included for Overleaf (`$pdf_mode = 1; $bibtex_use = 2;`). |
+| **2. Page budget parity (`<= 8` pages before Biographies)** | **PASS** | Compiled `compiled/main.pdf` spans **10 pages** total (matching `ijai_manuscript_final.docx`): Title through `REFERENCES [42]` ends on **Page 8**; `BIOGRAPHIES OF AUTHORS` begins at top of **Page 9** and ends on **Page 10**. |
+| **3. Title (10 words, no abbreviations)** | **PASS** | `"Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening"` — **10 words**, `0` abbreviations. |
+| **4. Abstract (`<= 200` words, no abbreviations, no citations)** | **PASS** | **194 words** copied verbatim from `ijai_manuscript_final.docx`, `0` acronyms/abbreviations, `0` citations. Keywords match verbatim (**7 keywords**). |
+| **5. IMRADC section structure & order** | **PASS** | Exact parity with DOCX: `1. INTRODUCTION` -> `2. METHOD` (`2.1`–`2.3`) -> `3. RESULTS AND DISCUSSION` (`3.1`–`3.5`, with separate `3.4 Practical Audit Checklist` and `3.5 Limitations`) -> `4. CONCLUSION` -> `ACKNOWLEDGMENTS` -> `FUNDING INFORMATION` -> `AUTHOR CONTRIBUTIONS STATEMENT` -> `CONFLICT OF INTEREST STATEMENT` -> `INFORMED CONSENT` -> `ETHICAL APPROVAL` -> `DATA AVAILABILITY` -> `REFERENCES` -> `BIOGRAPHIES OF AUTHORS`. |
+| **6. Citations in first-appearance order & range style** | **PASS** | All `42` references cited cleanly via `cite.sty` (`\citepunct={], [}`, `\citedash={]--[}`), rendering ranges as `[3]–[6]` and pairs as `[37], [38]`. `cite_order == bib_order` is `True` (`[1]`–`[42]`, `0` uncited, `0` `?`). |
+| **7. References (`42` entries, DOIs vs URLs)** | **PASS** | `references.bib` has **42** entries: `38` with `doi` (plus `note = {doi: ...}` so unchanged `IEEEtran.bst` v1.13 prints every DOI in `main.pdf`), and `url` strictly on the `4` non-DOI entries (`[4]` `nice_cg142`, `[21]` `guo2017`, `[26]` `tibshirani2019`, `[36]` `thabtah2018toddler`). Repeated author names in `[34]`–`[36]` render via `IEEEtran.bst` standard dash (`------`). |
+| **8. Tables, Figures, and Equations** | **PASS** | All **7 tables** (Tables `1`–`7`, including the `CRediT` matrix), all **4 figures** (`fig1_minimal_battery_leakage.png` .. `fig4_persite_conformal.png`, 300 DPI PNGs extracted verbatim from the DOCX), and **Equations (1)–(2)** converted from Word OMML match cell-by-cell and caption-by-caption. |
+| **9. Automated DOCX vs. PDF text & number diff** | **PASS** | Automated `pdftotext` vs. DOCX token check across all **512 unique numeric tokens (1,048 occurrences)** found **0 numeric discrepancies** (all 512/512 matched verbatim after handling thin spacing in `25\,586`–`25\,599`). Non-trivial prose diff is empty; remaining `SequenceMatcher` opcodes reflect PDF float placement, soft-hyphen line wraps (`non-exchangeability`, `rs-fMRI`), IEEE `------` author dashes (`[34]`–`[36]`), and `IEEEtran.bst` `p. Art. 39`. |
+| **10. Allowed placeholders only & Photo macro test** | **PASS** | Only `Received/Revised/Accepted month dd, yyyy`, `Vol. 99, No. 1, Month 2099`, `pp. 1~10`, and `Author Portrait (3x4 cm)` placeholder boxes appear (`ORCID` placeholders absent, matching DOCX). Verified clean compilation both with `photos/` empty and with 6 test JPEGs (`1_ratna.jpg`–`6_vibhav.jpg`) auto-rendered at `3 x 4 cm` on unchanged `10` pages. |
+| **11. Unchanged base style & journal upload artifacts** | **PASS** | `iaesarticle.cls`, `IEEEtran.bst`, and `CC.png` match `ijai_overleaf/` SHA-256 hashes identically. `submission/ijai_manuscript_final.docx` and `submission/portal_fields.txt` are byte-exact copies from `submission_ijai/FINAL/`; `submission/editor_comments_FINAL.txt` is an exact copy of `submission_ijai/FINAL/editor_comments_A_original.txt` (authors with an accepted/in-press ICICC-2027 EquinOCS status should swap in `FINAL/editor_comments_B_extended.txt`). |
+| **12. Fresh unzip compile & archive hygiene (`< 25 MB`)** | **PASS** | `ijai_overleaf_package.zip` is **2.69 MB** (`< 25 MB`), excludes `results/*.json`, Springer/ICICC files, `response_to_reviewers.*`, scratch files, old drafts, and `.rar`. Extracting into a clean empty folder and compiling `main.tex` passed with `0` errors. |
+
+---
+
+## 2. Differences Logged vs. Legacy `ijai_overleaf/main.tex` (Resolved in Favor of `ijai_manuscript_final.docx`)
+
+1. **Title & Short Title:** Shortened from 11 words (*"Auditing Behavioral Tautologies..."*) to 10 words (*"Behavioral Tautologies, Scanner Leakage, and Conformal Calibration in Autism Screening"*).
+2. **Abstract & Keywords:** Replaced legacy symbol/acronym-heavy abstract with the verbatim 194-word, 0-acronym, 0-citation DOCX abstract and updated the 6 legacy keywords to the 7 DOCX keywords (adding `Brain connectivity`).
+3. **Citations & Bibliography:** Expanded from the legacy incomplete/mixed reference set to the exact verified **42** DOCX entries `[1]`–`[42]`, adding `[4]` `nice_cg142`, `[6]` `thabtah2020`, `[14]` `rosenblatt2024`, `[17]` `pomponio2020`, `[22]` `vancalster2019`, `[28]` `kwon2026`, `[29]` `zhou2026`, `[30]` `akansha2026`, `[32]` `vickers2019`, fixing `[37]` `pcp2013` author (`C. Craddock et al.`), removing URLs from DOI-bearing entries, and switching `natbib` (`[3--6]`) to `cite.sty` (`[3]--[6]`).
+4. **Sections & Tables:** Removed the legacy literature taxonomy table and fairness subgroup table from the main manuscript (moving only headline fairness summary metrics into Section `3.3`, matching DOCX where the exploratory review taxonomy is archived externally), split `3.4` into `3.4. Practical Audit Checklist` and `3.5. Limitations`, aligned **Table 1** (6 columns instead of 7) and **Table 7 (`CRediT`)** (`Yogita Sinkar` includes `E`), and calibrated **Section 4 (`CONCLUSION`)** to match the DOCX wording.
+5. **Equations (1)–(2):** Converted directly from DOCX OMML (`W = \sum_i w_i` defined in text; concise `TP(p_t)/W` and `FP(p_t)/W` form).
+6. **Figures:** Replaced legacy 5-PDF figure set (`fig_calibration_and_mondrian.pdf`, `fig_clinical_utility_dca.pdf`, etc.) with the exact **4** 300-DPI PNG figures embedded in `ijai_manuscript_final.docx`.
+7. **Biographies:** Replaced legacy `[To be added before submission]` ORCID placeholders and `2.4 x 3.4 cm` boxes with the exact DOCX biography text and a clean `3 x 4 cm` `\IfFileExists{photos/#1}` macro supporting `1_ratna.jpg`–`6_vibhav.jpg`.
